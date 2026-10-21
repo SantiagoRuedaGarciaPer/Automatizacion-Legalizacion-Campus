@@ -77,12 +77,3 @@ Documentar la fecha y fuente de la tasa para trazabilidad.
 ## 8. Criterios de aceptación
 
 La solución se considerará funcional cuando pueda procesar ejemplos reales de las cuatro plantillas, registrar correctamente la información verificable, mantener intactas las fórmulas, aplicar las reglas de cuentas de cobro y conversión monetaria, y entregar el Excel más su PDF de soportes correspondiente.
-
-## 9. Definiciones por confirmar antes del desarrollo
-
-- Compartir las cuatro plantillas Excel originales y un conjunto representativo de soportes PDF/JPEG.
-- Indicar el catálogo de cuentas contables y el criterio exacto para asociar cada actividad con su cuenta.
-- Precisar los campos y columnas obligatorias de cada plantilla, el orden de los soportes y la convención de nombres de los entregables.
-- Confirmar el formato oficial de cuenta de cobro de Alexandra Villamizar y los casos exactos en que debe utilizarse.
-- Definir qué TRM debe usarse cuando la fecha de la factura sea un día no hábil, y qué fuente oficial se tomará como referencia.
-- Aclarar cómo manejar impuestos, cargos, descuentos y redondeos en conversiones USD/COP si aparecen en las facturas.
