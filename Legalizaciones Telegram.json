@@ -205,7 +205,7 @@
           "parameters": [
             {
               "name": "Authorization",
-              "value": "Bearer [YOUR TOKEN]"
+              "value": "Bearer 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"
             },
             {
               "name": "Content-Type",
@@ -774,6 +774,89 @@
           "name": "Telegram account"
         }
       }
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.data['Que documento necesitas'] }}",
+                    "rightValue": "Relaciones Publicas",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "d9d4e0ff-00f9-4690-836b-6419b506e813"
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "11335acd-52e8-4a5d-81cf-12551d8b877b",
+                    "leftValue": "={{ $json.data['Que documento necesitas'] }}",
+                    "rightValue": "Gestion Comercial",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "b898663f-b6c5-41d8-86f5-ed9d385bdb0d",
+                    "leftValue": "={{ $json.data['Que documento necesitas'] }}",
+                    "rightValue": "Viaticos",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.5,
+      "position": [
+        736,
+        -176
+      ],
+      "id": "d800aa4a-bd60-4ddb-8837-2266e6fe2e62",
+      "name": "Switch1"
     }
   ],
   "pinData": {},
@@ -1040,6 +1123,17 @@
           }
         ]
       ]
+    },
+    "Send message and wait for response1": {
+      "main": [
+        [
+          {
+            "node": "Switch1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
     }
   },
   "active": false,
@@ -1047,7 +1141,7 @@
     "executionOrder": "v1",
     "binaryMode": "separate"
   },
-  "versionId": "268a7a03-6c52-43d1-a328-aadfe270b61c",
+  "versionId": "04889830-092b-4277-be64-f6a5c84bd381",
   "meta": {
     "templateCredsSetupCompleted": true,
     "instanceId": "9a229d816a776eca1b82d7bfcdfd63228ad14d3e4a4c90f744bc11b2f34652c8"
