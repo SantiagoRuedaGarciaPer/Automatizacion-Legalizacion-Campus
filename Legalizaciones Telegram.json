@@ -142,8 +142,8 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.5,
       "position": [
-        512,
-        -592
+        480,
+        -608
       ],
       "id": "9148a118-96de-42a6-8783-68a58ee8bf0a",
       "name": "Edit Fields"
@@ -157,7 +157,7 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.5,
       "position": [
-        512,
+        480,
         -416
       ],
       "id": "f4c19647-c12f-4dcd-8d1b-f10c1c1127e4",
@@ -168,7 +168,7 @@
       "type": "n8n-nodes-base.merge",
       "typeVersion": 3.2,
       "position": [
-        768,
+        704,
         -512
       ],
       "id": "fcfd24e6-7226-4554-9769-702bfe3603ec",
@@ -183,7 +183,7 @@
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
       "position": [
-        1008,
+        928,
         -512
       ],
       "id": "fc6347f9-19f0-4a4b-881c-6e09e35518b3",
@@ -215,13 +215,13 @@
         },
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={\n  \"model\": \"nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free\",\n  \"messages\": [\n    {\n      \"role\": \"user\",\n      \"content\": [\n        {\n          \"type\": \"text\",\n          \"text\": \"Analiza la factura de la imagen y extrae la información solicitada. Además, clasifica el gasto utilizando el catálogo de cuentas contables proporcionado.\\n\\nDevuelve ÚNICAMENTE un objeto JSON válido. No escribas explicaciones, comentarios, Markdown ni texto adicional.\\n\\nLa estructura obligatoria es:\\n{\\\"date\\\":null,\\\"provider\\\":null,\\\"number\\\":null,\\\"concept\\\":null,\\\"currency\\\":null,\\\"total_value\\\":null,\\\"numero_cuenta\\\":null,\\\"plantilla\\\":null}\\n\\nCAMPOS DE LA FACTURA:\\n- date: fecha de la factura en formato YYYY-MM-DD.\\n- provider: nombre del proveedor o emisor.\\n- number: número de factura o comprobante.\\n- concept: descripción breve del producto o servicio facturado.\\n- currency: código de moneda, por ejemplo COP, USD o GTQ.\\n- total_value: valor total de la factura como número, sin símbolo de moneda ni separadores de miles.\\n\\nCLASIFICACIÓN:\\n- numero_cuenta: código numérico de la cuenta contable que corresponda al gasto según el catálogo proporcionado.\\n- plantilla: debe ser EXCLUSIVAMENTE uno de estos valores: \\\"Relaciones Publicas\\\", \\\"Viaticos\\\" o \\\"Gestion Comercial\\\".\\n\\nCATÁLOGO DE CUENTAS:\\n416005000 - Educacion Prog.Software - Educación / software.\\n520518000 - Comisiones - Comisiones.\\n712010004 - Arrendamiento De Otros Espacio - Arrendamiento.\\n713595004 - Servidores - Herramientas digitales y plataformas para dictar clases de IA.\\n720506000 - Sueldos - Salarios y prestaciones de personal.\\n725515000 - Tiquetes Aereos - Gastos de viaje académicos.\\n730505003 - Estacion cafe clases IA - Alimentación para clases de IA.\\n740505001 - Serv.Externos Docencia - Servicios externos de docencia.\\n520506000 - Sueldos - Salarios y prestaciones.\\n523560002 - Medios y Herramientas Digitale - Herramientas digitales como MAX, KAI y APEX.\\n523560003 - Pautas Publicitarias - Publicidad y pauta en Meta, Instagram y Facebook.\\n523560005 - Eventos y Ferias - Eventos de posicionamiento.\\n525595000 - Otros gastos de viaje - Indriver, bus y transporte intermunicipal.\\n529595005 - Representación y Rela Públicas - Almuerzos y gastos de relacionamiento con clientes.\\n525505001 - Manutención Alimentación Equipo - Almuerzos, cenas o desayunos del equipo de AI Academy.\\n\\nREGLAS PARA LA PLANTILLA:\\n- Relaciones Publicas: gastos destinados a clientes o actividades de relacionamiento con clientes, como almuerzos, desayunos, cenas, souvenirs, obsequios y representación.\\n- Viaticos: gastos relacionados con desplazamientos y viajes, como tiquetes aéreos, transporte, hospedaje y otros gastos propios de viajes.\\n- Gestion Comercial: gastos internos del equipo y actividades comerciales que no correspondan a relaciones públicas ni a viáticos.\\n\\nREGLAS IMPORTANTES:\\n- No inventes información.\\n- Si no puedes determinar con seguridad un campo de la factura, utiliza null.\\n- Si no puedes determinar con seguridad la cuenta contable, utiliza null.\\n- Si no puedes determinar con seguridad la plantilla, utiliza null.\\n- numero_cuenta debe contener únicamente el número de la cuenta, por ejemplo 529595005.\\n- plantilla debe contener exactamente uno de los tres valores permitidos.\\n\\nEjemplo de salida:\\n{\\\"date\\\":\\\"2026-10-23\\\",\\\"provider\\\":\\\"Uber\\\",\\\"number\\\":\\\"15896\\\",\\\"concept\\\":\\\"Viaje en Uber\\\",\\\"currency\\\":\\\"GTQ\\\",\\\"total_value\\\":5.59,\\\"numero_cuenta\\\":\\\"525595000\\\",\\\"plantilla\\\":\\\"Viaticos\\\"}\"\n        },\n        {\n          \"type\": \"image_url\",\n          \"image_url\": {\n            \"url\": \"data:image/jpeg;base64,{{ $json.document.trim() }}\"\n          }\n        }\n      ]\n    }\n  ],\n  \"temperature\": 0\n}",
+        "jsonBody": "={\n  \"model\": \"nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free\",\n  \"messages\": [\n    {\n      \"role\": \"user\",\n      \"content\": [\n        {\n          \"type\": \"text\",\n          \"text\": \"Analiza la factura de la imagen y extrae la información solicitada. Además, clasifica el gasto utilizando el catálogo de cuentas contables proporcionado.\\n\\nDevuelve ÚNICAMENTE un objeto JSON válido. No escribas explicaciones, comentarios, Markdown ni texto adicional.\\n\\nLa estructura obligatoria es:\\n{\\\"date\\\":null,\\\"provider\\\":null,\\\"number\\\":null,\\\"concept\\\":null,\\\"currency\\\":null,\\\"total_value\\\":null,\\\"numero_cuenta\\\":null,\\\"plantilla\\\":null}\\n\\nCAMPOS DE LA FACTURA:\\n- date: fecha de la factura en formato YYYY-MM-DD.\\n- provider: nombre del proveedor o emisor.\\n- number: número de factura o comprobante.\\n- concept: descripción breve del producto o servicio facturado.\\n- currency: código de moneda, por ejemplo COP, USD o GTQ.\\n- total_value: valor total de la factura como número, sin símbolo de moneda ni separadores de miles.\\n\\nCLASIFICACIÓN:\\n- numero_cuenta: código numérico de la cuenta contable que corresponda al gasto según el catálogo proporcionado.\\n- plantilla: debe ser EXCLUSIVAMENTE uno de estos valores: \\\"Relaciones Publicas\\\", \\\"Viaticos\\\" o \\\"Gestion Comercial\\\".\\n\\nCATÁLOGO DE CUENTAS:\\n416005000 - Educacion Prog.Software - Educación / software.\\n520518000 - Comisiones - Comisiones.\\n712010004 - Arrendamiento De Otros Espacio - Arrendamiento.\\n713595004 - Servidores - Herramientas digitales y plataformas para dictar clases de IA.\\n720506000 - Sueldos - Salarios y prestaciones de personal.\\n725515000 - Tiquetes Aereos - Gastos de viaje académicos.\\n730505003 - Estacion cafe clases IA - Alimentación para clases de IA.\\n740505001 - Serv.Externos Docencia - Servicios externos de docencia.\\n520506000 - Sueldos - Salarios y prestaciones.\\n523560002 - Medios y Herramientas Digitale - Herramientas digitales como MAX, KAI y APEX.\\n523560003 - Pautas Publicitarias - Publicidad y pauta en Meta, Instagram y Facebook.\\n523560005 - Eventos y Ferias - Eventos de posicionamiento.\\n525595000 - Otros gastos de viaje - Indriver, bus y transporte intermunicipal.\\n529595005 - Representación y Rela Públicas - Almuerzos y gastos de relacionamiento con clientes.\\n525505001 - Manutención Alimentación Equipo - Almuerzos, cenas o desayunos del equipo de AI Academy.\\n\\nREGLAS PARA LA PLANTILLA:\\n- Relaciones Publicas: gastos destinados a clientes o actividades de relacionamiento con clientes, como almuerzos, desayunos, cenas, souvenirs, obsequios y representación.\\n- Viaticos: gastos relacionados con desplazamientos y viajes, como tiquetes aéreos, transporte, hospedaje y otros gastos propios de viajes.\\n- Gestion Comercial: gastos internos del equipo y actividades comerciales que no correspondan a relaciones públicas ni a viáticos.\\n\\nREGLAS IMPORTANTES:\\n- No inventes información.\\n- Si no puedes determinar con seguridad un campo de la factura, utiliza null.\\n- Si no puedes determinar con seguridad la cuenta contable, utiliza null.\\n- Si no puedes determinar con seguridad la plantilla, utiliza null.\\n- numero_cuenta debe contener únicamente el número de la cuenta, por ejemplo 529595005.\\n- plantilla debe contener exactamente uno de los tres valores permitidos.\\n\\nEjemplo de salida:\\n{\\\"date\\\":\\\"2026-10-23\\\",\\\"provider\\\":\\\"Uber\\\",\\\"number\\\":\\\"15896\\\",\\\"concept\\\":\\\"Viaje en Uber\\\",\\\"currency\\\":\\\"GTQ\\\",\\\"total_value\\\":5.59,\\\"numero_cuenta\\\":\\\"525595000\\\",\\\"plantilla\\\":\\\"Viaticos\\\"}\"\n        },\n        {\n          \"type\": \"{{ $('Get a file').item.binary.data.fileExtension }}_url\",\n          \"{{ $('Get a file').item.binary.data.fileExtension }}_url\": {\n            \"url\": \"data:image/jpeg;base64,{{ $json.document.trim() }}\"\n          }\n        }\n      ]\n    }\n  ],\n  \"temperature\": 0\n}",
         "options": {}
       },
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.5,
       "position": [
-        1456,
+        1376,
         -512
       ],
       "id": "a59d520e-a407-4a5e-8953-efb9d5e5bb4b",
@@ -238,7 +238,7 @@
       "type": "n8n-nodes-base.extractFromFile",
       "typeVersion": 1.2,
       "position": [
-        1232,
+        1152,
         -512
       ],
       "id": "f8feba2b-d5ed-4636-90d1-05b5c4da7d69",
@@ -253,7 +253,7 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.5,
       "position": [
-        1680,
+        1600,
         -512
       ],
       "id": "df7646d3-3516-4d8a-b6a0-85a96dd4dbce",
@@ -272,8 +272,8 @@
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
       "position": [
-        2144,
-        -400
+        3168,
+        -320
       ],
       "id": "d955e209-fe06-49c6-a9c9-db6c53fbdd57",
       "name": "Send a photo message",
@@ -383,7 +383,7 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.4,
       "position": [
-        1904,
+        1824,
         -512
       ],
       "id": "50d9b443-b7d7-4f20-b7bc-dec4fd45a880",
@@ -402,8 +402,8 @@
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
       "position": [
-        2576,
-        -592
+        2496,
+        -608
       ],
       "id": "1200535b-7d5c-4b96-b300-77ed518da8b1",
       "name": "Send message and wait for response",
@@ -422,8 +422,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        2144,
-        -592
+        2048,
+        -608
       ],
       "id": "4a383215-4f71-4641-b7e3-1944fc47092c",
       "name": "Code in JavaScript",
@@ -436,8 +436,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        2368,
-        -592
+        2272,
+        -608
       ],
       "id": "8e21484b-450c-48e7-929f-bec7337e688f",
       "name": "Code in JavaScript1"
@@ -449,8 +449,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        2800,
-        -592
+        2720,
+        -608
       ],
       "id": "c2bfbb40-b004-46e7-8680-dccffe5072ea",
       "name": "Code in JavaScript2"
@@ -468,8 +468,8 @@
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
       "position": [
-        3024,
-        -592
+        3168,
+        -704
       ],
       "id": "50295f48-7180-4889-9238-0c23074bca84",
       "name": "Send a photo message1",
@@ -490,8 +490,8 @@
       "type": "n8n-nodes-base.mySql",
       "typeVersion": 2.5,
       "position": [
-        3888,
-        -480
+        4064,
+        -512
       ],
       "id": "245e5ca4-0c98-4933-b97d-a72542045171",
       "name": "Execute a SQL query",
@@ -507,11 +507,12 @@
       "type": "n8n-nodes-base.merge",
       "typeVersion": 3.2,
       "position": [
-        3472,
-        -480
+        3616,
+        -512
       ],
       "id": "0536d392-a057-4e01-bd04-aaf14e9a0d6e",
-      "name": "Merge1"
+      "name": "Merge1",
+      "disabled": true
     },
     {
       "parameters": {
@@ -522,8 +523,8 @@
       "type": "n8n-nodes-base.mySql",
       "typeVersion": 2.5,
       "position": [
-        4144,
-        -480
+        4288,
+        -512
       ],
       "id": "66395446-87b0-4927-b7dd-2b63dd41d5a3",
       "name": "Execute a SQL query1",
@@ -593,8 +594,8 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.5,
       "position": [
-        2576,
-        -400
+        3392,
+        -320
       ],
       "id": "45ee1107-1242-471a-8c44-5b8c7dbe73d2",
       "name": "Edit Fields3"
@@ -658,8 +659,8 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.5,
       "position": [
-        3248,
-        -592
+        3392,
+        -608
       ],
       "id": "a12d9550-d8e8-46fc-b842-5d312c48aa40",
       "name": "Edit Fields4"
@@ -723,8 +724,8 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.5,
       "position": [
-        3696,
-        -480
+        3840,
+        -512
       ],
       "id": "008b67df-a156-4afe-87c0-8c8a64cb3cd7",
       "name": "Edit Fields5"
@@ -762,8 +763,8 @@
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
       "position": [
-        512,
-        -240
+        480,
+        -208
       ],
       "id": "8f057b11-ea5d-42ae-a297-8e156d84cf32",
       "name": "Send message and wait for response1",
@@ -852,11 +853,139 @@
       "type": "n8n-nodes-base.switch",
       "typeVersion": 3.5,
       "position": [
-        736,
-        -176
+        704,
+        -224
       ],
       "id": "d800aa4a-bd60-4ddb-8837-2266e6fe2e62",
       "name": "Switch1"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "860586c9-3db0-45d3-aa2b-1e3736a34e62",
+              "leftValue": "={{ $('Get a file').item.binary.data.fileExtension }}",
+              "rightValue": "jpg",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            },
+            {
+              "id": "181eabd7-c06e-4f13-b025-16d965f394ea",
+              "leftValue": "={{ $('Get a file').item.binary.data.fileExtension }}",
+              "rightValue": "jpeg",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            },
+            {
+              "id": "75017587-65f4-4674-bbf1-eec0222be33d",
+              "leftValue": "={{ $('Get a file').item.binary.data.fileExtension }}",
+              "rightValue": "png",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "or"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        2944,
+        -608
+      ],
+      "id": "35465801-a078-4ed0-9489-3548901721b9",
+      "name": "If1"
+    },
+    {
+      "parameters": {
+        "operation": "sendDocument",
+        "chatId": "={{ $('Chat ID').item.json['Chat ID'] }}",
+        "binaryData": true,
+        "binaryPropertyName": "={{ $('Get a file').item.binary.data }}",
+        "additionalFields": {
+          "caption": "=date: {{ $json.date }}\\nProvider: {{ $json.provider }}\\nNumber: {{ $json.number }}\\nConcept: {{ $json.concept }}\\nCurrency: {{ $json.currency }}\\nTotal Value: {{ $json.total_value }}\\nPlantilla: {{ $json.plantilla }}\\nNumero Cuenta: {{ $json.numero_cuenta }}"
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        3168,
+        -512
+      ],
+      "id": "e6573c70-b085-46ec-bf6c-acd213e84b8e",
+      "name": "Send a document",
+      "webhookId": "55c393a3-fd8e-495e-9036-0a8cbeda40f9",
+      "credentials": {
+        "telegramApi": {
+          "id": "6k2ERI8Dl2IKHIy8",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT plantilla FROM plantillas where id = 2",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.mySql",
+      "typeVersion": 2.5,
+      "position": [
+        928,
+        -336
+      ],
+      "id": "3e2ce1c1-636c-4b6e-a0f8-5f0f1dabcc22",
+      "name": "Execute a SQL query2",
+      "credentials": {
+        "mySql": {
+          "id": "1wT4cIObXIMSFK3G",
+          "name": "MySQL account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "xlsx",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.1,
+      "position": [
+        1408,
+        -336
+      ],
+      "id": "e0978bf4-db46-4c04-a170-c377be891175",
+      "name": "Convert to File"
+    },
+    {
+      "parameters": {
+        "jsCode": "const items = $input.all();\n\nfor (const item of items) {\n  const blob = item.json.plantilla;\n\n  if (!blob) {\n    throw new Error('No se encontró el archivo de plantilla');\n  }\n\n  item.binary = {\n    data: {\n      data: Buffer.from(blob).toString('base64'),\n      mimeType: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',\n      fileName: `${item.json.nombre}.xlsx`,\n      fileExtension: 'xlsx'\n    }\n  };\n\n  delete item.json.archivo;\n}\n\nreturn items;"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1152,
+        -336
+      ],
+      "id": "4ad107fe-aaf4-4a60-b9aa-3cfaac392240",
+      "name": "Code in JavaScript3"
     }
   ],
   "pinData": {},
@@ -1040,7 +1169,7 @@
       "main": [
         [
           {
-            "node": "Send a photo message1",
+            "node": "If1",
             "type": "main",
             "index": 0
           }
@@ -1134,6 +1263,68 @@
           }
         ]
       ]
+    },
+    "If1": {
+      "main": [
+        [
+          {
+            "node": "Send a photo message1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send a document",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a document": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch1": {
+      "main": [
+        [
+          {
+            "node": "Execute a SQL query2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Execute a SQL query2": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript3": {
+      "main": [
+        [
+          {
+            "node": "Convert to File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
     }
   },
   "active": false,
@@ -1141,7 +1332,7 @@
     "executionOrder": "v1",
     "binaryMode": "separate"
   },
-  "versionId": "04889830-092b-4277-be64-f6a5c84bd381",
+  "versionId": "3841736b-7cc8-49cb-971b-a435a48ee581",
   "meta": {
     "templateCredsSetupCompleted": true,
     "instanceId": "9a229d816a776eca1b82d7bfcdfd63228ad14d3e4a4c90f744bc11b2f34652c8"
