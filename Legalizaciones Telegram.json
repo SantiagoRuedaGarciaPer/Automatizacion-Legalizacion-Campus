@@ -19,7 +19,7 @@
       "typeVersion": 3.5,
       "position": [
         400,
-        224
+        384
       ],
       "id": "beb7c454-b26b-4a71-8d0f-9f43cbc0bef6",
       "name": "Chat ID"
@@ -35,7 +35,7 @@
       "typeVersion": 1.5,
       "position": [
         176,
-        224
+        384
       ],
       "id": "39edf2f2-dc7b-4c5f-8f43-6a09b37ebe21",
       "name": "Recibir mensaje",
@@ -128,7 +128,7 @@
       "typeVersion": 3.5,
       "position": [
         624,
-        208
+        368
       ],
       "id": "f7fc5a6d-6f56-4dea-a67d-746ae3e9a2a8",
       "name": "Switch"
@@ -143,7 +143,7 @@
       "typeVersion": 3.5,
       "position": [
         848,
-        32
+        16
       ],
       "id": "e2453f0e-d8b3-441f-986d-c97255ffd211",
       "name": "Edit Fields"
@@ -158,7 +158,7 @@
       "typeVersion": 3.5,
       "position": [
         848,
-        224
+        208
       ],
       "id": "2a314f01-e05c-465d-922d-b575dc81c55e",
       "name": "Edit Fields1"
@@ -169,7 +169,7 @@
       "typeVersion": 3.2,
       "position": [
         1072,
-        128
+        112
       ],
       "id": "1d4bf68c-8400-4e7c-bd27-ce22c55f183a",
       "name": "Merge"
@@ -184,7 +184,7 @@
       "typeVersion": 1.2,
       "position": [
         1296,
-        128
+        112
       ],
       "id": "07f4633b-2be7-4442-8ea1-544fa2b58ceb",
       "name": "Get a file",
@@ -222,7 +222,7 @@
       "typeVersion": 4.5,
       "position": [
         1744,
-        128
+        112
       ],
       "id": "28b2e062-563b-465b-ac50-7e384fb22aed",
       "name": "HTTP Request",
@@ -239,7 +239,7 @@
       "typeVersion": 1.2,
       "position": [
         1520,
-        128
+        112
       ],
       "id": "3fbbc478-1a07-481a-ab61-df7c4bd32c1e",
       "name": "Extract from File"
@@ -254,7 +254,7 @@
       "typeVersion": 3.5,
       "position": [
         1968,
-        128
+        112
       ],
       "id": "6de3d5d1-54f0-4425-b46b-b9876b3b1e1b",
       "name": "Edit Fields2"
@@ -273,7 +273,7 @@
       "typeVersion": 1.2,
       "position": [
         3536,
-        320
+        304
       ],
       "id": "65336f74-0310-4e6c-888e-07b26c2a94dd",
       "name": "Send a photo message",
@@ -384,7 +384,7 @@
       "typeVersion": 2.4,
       "position": [
         2192,
-        128
+        112
       ],
       "id": "961f9f27-196c-4222-ba1c-87b078992c3c",
       "name": "If"
@@ -403,7 +403,7 @@
       "typeVersion": 1.2,
       "position": [
         2864,
-        32
+        16
       ],
       "id": "8c405b20-5f9f-4bec-9bd6-5c5c66d6f38d",
       "name": "Send message and wait for response",
@@ -423,7 +423,7 @@
       "typeVersion": 2,
       "position": [
         2416,
-        32
+        16
       ],
       "id": "b13ddc1c-6c8d-405e-a79a-0a2206e8f71f",
       "name": "Code in JavaScript",
@@ -437,7 +437,7 @@
       "typeVersion": 2,
       "position": [
         2640,
-        32
+        16
       ],
       "id": "9848923b-acd7-4508-a2b9-82ac5a5ece4d",
       "name": "Code in JavaScript1"
@@ -450,7 +450,7 @@
       "typeVersion": 2,
       "position": [
         3088,
-        32
+        16
       ],
       "id": "f560774f-33a3-4f1e-b0d6-216cc512134f",
       "name": "Code in JavaScript2"
@@ -469,7 +469,7 @@
       "typeVersion": 1.2,
       "position": [
         3536,
-        -64
+        -80
       ],
       "id": "a1891085-7723-427b-80eb-8befc8cbba6b",
       "name": "Send a photo message1",
@@ -491,7 +491,7 @@
       "typeVersion": 2.5,
       "position": [
         4432,
-        128
+        112
       ],
       "id": "2377bc9e-3d2b-4ded-85ef-75e23ad3a0bd",
       "name": "Execute a SQL query",
@@ -508,11 +508,10 @@
       "typeVersion": 3.2,
       "position": [
         3984,
-        128
+        112
       ],
       "id": "e8487a58-a517-4e00-aa14-64d67e717aa8",
-      "name": "Merge1",
-      "disabled": true
+      "name": "Merge1"
     },
     {
       "parameters": {
@@ -524,7 +523,7 @@
       "typeVersion": 2.5,
       "position": [
         4656,
-        128
+        112
       ],
       "id": "e4b655be-1872-4c0c-9908-27c7ebfecec5",
       "name": "Execute a SQL query1",
@@ -595,7 +594,7 @@
       "typeVersion": 3.5,
       "position": [
         3760,
-        320
+        304
       ],
       "id": "f157dac4-f7bb-468b-b13f-64764af2129e",
       "name": "Edit Fields3"
@@ -660,7 +659,7 @@
       "typeVersion": 3.5,
       "position": [
         3760,
-        32
+        16
       ],
       "id": "a19f1514-7040-404f-af19-32ecaa456540",
       "name": "Edit Fields4"
@@ -725,7 +724,7 @@
       "typeVersion": 3.5,
       "position": [
         4208,
-        128
+        112
       ],
       "id": "71649bef-973c-43bc-a76b-75d4e327b88c",
       "name": "Edit Fields5"
@@ -764,7 +763,7 @@
       "typeVersion": 1.2,
       "position": [
         848,
-        432
+        672
       ],
       "id": "4f555ac2-893c-483e-b8b1-ceefd2624d7e",
       "name": "Send message and wait for response1",
@@ -854,7 +853,7 @@
       "typeVersion": 3.5,
       "position": [
         1072,
-        416
+        656
       ],
       "id": "9f93d2d5-d2dc-4287-a230-1d2dbeebab25",
       "name": "Switch1"
@@ -908,7 +907,7 @@
       "typeVersion": 2.4,
       "position": [
         3312,
-        32
+        16
       ],
       "id": "e4660452-3580-4178-9400-eb20ee0f1fab",
       "name": "If1"
@@ -927,7 +926,7 @@
       "typeVersion": 1.2,
       "position": [
         3536,
-        128
+        112
       ],
       "id": "8894222f-cb7b-4f6c-87d4-4206ffee9dc1",
       "name": "Send a document",
@@ -949,7 +948,7 @@
       "typeVersion": 2.5,
       "position": [
         1296,
-        304
+        400
       ],
       "id": "8b655c85-035f-47d9-89ce-360a95d95a46",
       "name": "Execute a SQL query2",
@@ -962,27 +961,13 @@
     },
     {
       "parameters": {
-        "operation": "xlsx",
-        "options": {}
-      },
-      "type": "n8n-nodes-base.convertToFile",
-      "typeVersion": 1.1,
-      "position": [
-        1712,
-        304
-      ],
-      "id": "154f5b09-0371-4f41-bd01-f8b2d6be1402",
-      "name": "Convert to File"
-    },
-    {
-      "parameters": {
         "jsCode": "const items = $input.all();\n\nfor (const item of items) {\n  const blob = item.json.plantilla;\n\n  if (!blob) {\n    throw new Error('No se encontró el archivo de plantilla');\n  }\n\n  item.binary = {\n    data: {\n      data: Buffer.from(blob).toString('base64'),\n      mimeType: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',\n      fileName: `${item.json.nombre}.xlsx`,\n      fileExtension: 'xlsx'\n    }\n  };\n\n  delete item.json.archivo;\n}\n\nreturn items;"
       },
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
         1520,
-        304
+        400
       ],
       "id": "5522d257-b03c-47cc-900b-76dce195ea73",
       "name": "Code in JavaScript3"
@@ -1003,7 +988,9 @@
         "sendBody": true,
         "bodyParameters": {
           "parameters": [
-            {}
+            {
+              "name": "plantilla"
+            }
           ]
         },
         "options": {}
@@ -1011,8 +998,8 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.5,
       "position": [
-        2080,
-        304
+        1968,
+        400
       ],
       "id": "ecca7e58-6798-47ec-b337-16eb3efcac85",
       "name": "HTTP Request1"
@@ -1026,8 +1013,8 @@
       "type": "n8n-nodes-base.mySql",
       "typeVersion": 2.5,
       "position": [
-        1888,
-        304
+        1744,
+        400
       ],
       "id": "7c6d2bc2-9087-4cc3-ba17-7fd897859a80",
       "name": "Execute a SQL query3",
@@ -1035,6 +1022,220 @@
         "mySql": {
           "id": "neu6b6HSr22g4BmJ",
           "name": "MySQL account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT plantilla FROM plantillas where id = 1",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.mySql",
+      "typeVersion": 2.5,
+      "position": [
+        1296,
+        592
+      ],
+      "id": "1fca8ab0-ce76-405e-8ea6-994a74b06b5d",
+      "name": "Execute a SQL query4",
+      "credentials": {
+        "mySql": {
+          "id": "neu6b6HSr22g4BmJ",
+          "name": "MySQL account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const items = $input.all();\n\nfor (const item of items) {\n  const blob = item.json.plantilla;\n\n  if (!blob) {\n    throw new Error('No se encontró el archivo de plantilla');\n  }\n\n  item.binary = {\n    data: {\n      data: Buffer.from(blob).toString('base64'),\n      mimeType: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',\n      fileName: `${item.json.nombre}.xlsx`,\n      fileExtension: 'xlsx'\n    }\n  };\n\n  delete item.json.archivo;\n}\n\nreturn items;"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1520,
+        592
+      ],
+      "id": "9fe94698-dee6-450a-9452-a3c7c7897002",
+      "name": "Code in JavaScript4"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://generador-excel:8000/generar",
+        "sendBody": true,
+        "contentType": "multipart-form-data",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "plantilla",
+              "value": "Gestion Comercial"
+            },
+            {
+              "name": "gastos",
+              "value": "={{ JSON.stringify($('Execute a SQL query5').first().json.data) }}"
+            },
+            {
+              "parameterType": "formBinaryData",
+              "name": "archivo",
+              "inputDataFieldName": "={{  $('Code in JavaScript4').item.binary.data }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        1968,
+        592
+      ],
+      "id": "9cd70979-f9cf-4ca3-8182-2291fe45e53c",
+      "name": "HTTP Request2"
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT * from legalizaciones\nwhere plantilla = 'Gestion Comercial'",
+        "options": {
+          "detailedOutput": true
+        }
+      },
+      "type": "n8n-nodes-base.mySql",
+      "typeVersion": 2.5,
+      "position": [
+        1744,
+        592
+      ],
+      "id": "f1a46ac2-3fbf-4694-9c7c-1d2cee02b63b",
+      "name": "Execute a SQL query5",
+      "credentials": {
+        "mySql": {
+          "id": "neu6b6HSr22g4BmJ",
+          "name": "MySQL account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT plantilla FROM plantillas where id = 3",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.mySql",
+      "typeVersion": 2.5,
+      "position": [
+        1296,
+        784
+      ],
+      "id": "15b1e0e4-9090-490a-9794-333d320e7617",
+      "name": "Execute a SQL query6",
+      "credentials": {
+        "mySql": {
+          "id": "neu6b6HSr22g4BmJ",
+          "name": "MySQL account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const items = $input.all();\n\nfor (const item of items) {\n  const blob = item.json.plantilla;\n\n  if (!blob) {\n    throw new Error('No se encontró el archivo de plantilla');\n  }\n\n  item.binary = {\n    data: {\n      data: Buffer.from(blob).toString('base64'),\n      mimeType: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',\n      fileName: `${item.json.nombre}.xlsx`,\n      fileExtension: 'xlsx'\n    }\n  };\n\n  delete item.json.archivo;\n}\n\nreturn items;"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1520,
+        784
+      ],
+      "id": "1497aaf3-4c36-4e15-8252-4f0863feae92",
+      "name": "Code in JavaScript5"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://generador-excel:8000/genera",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Body Content Type",
+              "value": "Form-Data (multipart/form-data)"
+            }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "plantilla"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        1968,
+        784
+      ],
+      "id": "aab790af-d997-4847-ac5c-a77795572c1a",
+      "name": "HTTP Request3"
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT * from legalizaciones\nwhere plantilla = 'Relaciones Publicas'",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.mySql",
+      "typeVersion": 2.5,
+      "position": [
+        1744,
+        784
+      ],
+      "id": "b1e0975f-3e7e-4a0b-a8b2-cf19bd303606",
+      "name": "Execute a SQL query7",
+      "credentials": {
+        "mySql": {
+          "id": "neu6b6HSr22g4BmJ",
+          "name": "MySQL account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "numberInputs": 3
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        2192,
+        576
+      ],
+      "id": "503a7376-43d9-4349-8090-bd60ca948953",
+      "name": "Merge2"
+    },
+    {
+      "parameters": {
+        "operation": "sendDocument",
+        "chatId": "={{ $('Chat ID').item.json['Chat ID'] }}",
+        "binaryData": true,
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        2416,
+        592
+      ],
+      "id": "5a421014-0593-41cb-8d01-b6a868f0c302",
+      "name": "Send a document1",
+      "webhookId": "bee4851c-e4b3-43a2-b083-dbb267f8b39c",
+      "credentials": {
+        "telegramApi": {
+          "id": "XKzBPSNtD9H2y91r",
+          "name": "Telegram account"
         }
       }
     }
@@ -1352,6 +1553,20 @@
             "type": "main",
             "index": 0
           }
+        ],
+        [
+          {
+            "node": "Execute a SQL query4",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Execute a SQL query6",
+            "type": "main",
+            "index": 0
+          }
         ]
       ]
     },
@@ -1367,17 +1582,6 @@
       ]
     },
     "Code in JavaScript3": {
-      "main": [
-        [
-          {
-            "node": "Convert to File",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Convert to File": {
       "main": [
         [
           {
@@ -1398,6 +1602,116 @@
           }
         ]
       ]
+    },
+    "Execute a SQL query4": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript4": {
+      "main": [
+        [
+          {
+            "node": "Execute a SQL query5",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Execute a SQL query5": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Execute a SQL query6": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript5",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript5": {
+      "main": [
+        [
+          {
+            "node": "Execute a SQL query7",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Execute a SQL query7": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request2": {
+      "main": [
+        [
+          {
+            "node": "Merge2",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "HTTP Request1": {
+      "main": [
+        [
+          {
+            "node": "Merge2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request3": {
+      "main": [
+        [
+          {
+            "node": "Merge2",
+            "type": "main",
+            "index": 2
+          }
+        ]
+      ]
+    },
+    "Merge2": {
+      "main": [
+        [
+          {
+            "node": "Send a document1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
     }
   },
   "active": false,
@@ -1405,7 +1719,7 @@
     "executionOrder": "v1",
     "binaryMode": "separate"
   },
-  "versionId": "6c9a8b48-eb02-45a6-bc8a-1a9a37b2ced3",
+  "versionId": "d5e3dd22-e017-4b9b-8a3b-beea8b8990c5",
   "meta": {
     "templateCredsSetupCompleted": true,
     "instanceId": "738a77feceb8db5a1e3067205bbfe710d79ee636b8e49a14f5c781fc99d42e24"
