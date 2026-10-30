@@ -1002,7 +1002,8 @@
         496
       ],
       "id": "ecca7e58-6798-47ec-b337-16eb3efcac85",
-      "name": "HTTP Request1"
+      "name": "HTTP Request1",
+      "alwaysOutputData": true
     },
     {
       "parameters": {
@@ -1091,7 +1092,8 @@
         688
       ],
       "id": "9cd70979-f9cf-4ca3-8182-2291fe45e53c",
-      "name": "HTTP Request2"
+      "name": "HTTP Request2",
+      "alwaysOutputData": true
     },
     {
       "parameters": {
@@ -1180,7 +1182,8 @@
         880
       ],
       "id": "aab790af-d997-4847-ac5c-a77795572c1a",
-      "name": "HTTP Request3"
+      "name": "HTTP Request3",
+      "alwaysOutputData": true
     },
     {
       "parameters": {
@@ -1787,12 +1790,12 @@
       ]
     }
   },
-  "active": false,
+  "active": true,
   "settings": {
     "executionOrder": "v1",
     "binaryMode": "separate"
   },
-  "versionId": "6b750957-4d6a-4ff2-8a80-7b45c0ac76ce",
+  "versionId": "ce604180-6e13-48ac-8e4f-086329529855",
   "meta": {
     "templateCredsSetupCompleted": true,
     "instanceId": "738a77feceb8db5a1e3067205bbfe710d79ee636b8e49a14f5c781fc99d42e24"
