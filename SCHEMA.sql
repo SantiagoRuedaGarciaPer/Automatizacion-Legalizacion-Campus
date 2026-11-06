@@ -8,14 +8,16 @@ CREATE TABLE legalizaciones (
     provider VARCHAR(150) NOT NULL,
     numero VARCHAR(50) NOT NULL,
     concepto VARCHAR(255),
-    moneda VARCHAR(50) NOT NULL,   -- GTQ, COP, USD...
+    moneda VARCHAR(50) NOT NULL,  
     total_valor DECIMAL(14,2) NOT NULL,
     created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     plantilla ENUM('Relaciones Publicas', 'Viaticos', 'Gestion Comercial'),
     numero_cuenta VARCHAR(50) not null,
+	nit varchar(50) not null,
     
     UNIQUE KEY uq_legalizacion (provider, numero, fecha)
 );
+
 
 
 CREATE TABLE soportes (
@@ -28,3 +30,11 @@ CREATE TABLE soportes (
         FOREIGN KEY (legalizacion_id) REFERENCES legalizaciones(id)
         ON DELETE CASCADE
 );
+
+create table plantillas (
+	id int not null auto_increment primary key,
+	plantilla LONGBLOB not null,
+	nombre VARCHAR(50) not null
+);
+
+
