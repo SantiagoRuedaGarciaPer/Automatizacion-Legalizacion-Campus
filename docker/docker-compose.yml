@@ -1,0 +1,63 @@
+
+version: '3.8'
+
+services:
+  n8n:
+    image: n8nio/n8n:latest
+    restart: always
+    ports:
+      - "5678:5678"
+    environment:
+      - N8N_HOST=[TU HOST]
+      - N8N_PORT=5678
+      - N8N_PROTOCOL=https
+      - WEBHOOK_URL=[TU WEBHOOK URL]
+      - NODE_ENV=production
+      - N8N_RESTRICT_FILE_ACCESS_TO=/files
+    volumes:
+      - n8n_data:/home/node/.n8n
+    depends_on:
+      - mysql
+
+  generador-excel:
+    build: ./python
+    container_name: generador-excel
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+
+  ngrok:
+    image: ngrok/ngrok:latest
+    restart: always
+    environment:
+      - NGROK_AUTHTOKEN=[YOUR TOKEN]
+    command:
+      - http
+      - n8n:5678
+      - --url=[TU URL]
+    depends_on:
+      - n8n
+
+  mysql:
+    image: mysql:8.4
+    container_name: mysql
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: [TU CONTRASENIA]
+      MYSQL_DATABASE: legalizaciones
+    ports:
+      - "3307:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-p[TU CONTRASENIA]"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  n8n_data: 
+  mysql_data:
+
+
+  
