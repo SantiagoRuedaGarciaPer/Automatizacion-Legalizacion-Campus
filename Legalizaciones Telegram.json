@@ -18,10 +18,10 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.5,
       "position": [
-        400,
+        -2176,
         400
       ],
-      "id": "beb7c454-b26b-4a71-8d0f-9f43cbc0bef6",
+      "id": "fc3b4aa2-71b7-4f69-bfe4-c33108e902d1",
       "name": "Chat ID"
     },
     {
@@ -34,10 +34,10 @@
       "type": "n8n-nodes-base.telegramTrigger",
       "typeVersion": 1.5,
       "position": [
-        176,
+        -2400,
         400
       ],
-      "id": "39edf2f2-dc7b-4c5f-8f43-6a09b37ebe21",
+      "id": "2fe3caf8-2b7a-47c2-bc80-41d43e596c05",
       "name": "Recibir mensaje",
       "webhookId": "c240d6ec-3170-44a0-859d-b60379e3ccb2",
       "credentials": {
@@ -127,10 +127,10 @@
       "type": "n8n-nodes-base.switch",
       "typeVersion": 3.5,
       "position": [
-        624,
+        -1952,
         384
       ],
-      "id": "f7fc5a6d-6f56-4dea-a67d-746ae3e9a2a8",
+      "id": "4bf7716d-4f9f-43c2-acab-c75b388b1376",
       "name": "Switch"
     },
     {
@@ -142,10 +142,10 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.5,
       "position": [
-        848,
-        112
+        -1728,
+        -80
       ],
-      "id": "e2453f0e-d8b3-441f-986d-c97255ffd211",
+      "id": "0fbc46ba-1f3d-4a61-875c-c6f2fdee534b",
       "name": "Edit Fields"
     },
     {
@@ -157,10 +157,10 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.5,
       "position": [
-        848,
-        304
+        -1728,
+        208
       ],
-      "id": "2a314f01-e05c-465d-922d-b575dc81c55e",
+      "id": "3e0011cd-b43b-4b62-8e84-7a8facac6c5b",
       "name": "Edit Fields1"
     },
     {
@@ -168,11 +168,12 @@
       "type": "n8n-nodes-base.merge",
       "typeVersion": 3.2,
       "position": [
-        1072,
-        208
+        -1504,
+        16
       ],
-      "id": "1d4bf68c-8400-4e7c-bd27-ce22c55f183a",
-      "name": "Merge"
+      "id": "9b5a7c74-3139-4050-b5ae-47baebabd84f",
+      "name": "Merge",
+      "disabled": true
     },
     {
       "parameters": {
@@ -183,10 +184,10 @@
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
       "position": [
-        1296,
-        208
+        -1280,
+        16
       ],
-      "id": "07f4633b-2be7-4442-8ea1-544fa2b58ceb",
+      "id": "e3d127e2-e415-4b8f-952a-bf825ed19603",
       "name": "Get a file",
       "webhookId": "27acd9c4-eb42-48f1-ae7e-bf467af72d91",
       "credentials": {
@@ -215,16 +216,16 @@
         },
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={\n  \"model\": \"nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free\",\n  \"messages\": [\n    {\n      \"role\": \"user\",\n      \"content\": [\n        {\n          \"type\": \"text\",\n          \"text\": \"Analiza la factura de la imagen y extrae la información solicitada. Además, clasifica el gasto utilizando el catálogo de cuentas contables proporcionado.\\n\\nDevuelve ÚNICAMENTE un objeto JSON válido. No escribas explicaciones, comentarios, Markdown ni texto adicional.\\n\\nLa estructura obligatoria es:\\n{\\\"date\\\":null,\\\"provider\\\":null,\\\"number\\\":null,\\\"concept\\\":null,\\\"currency\\\":null,\\\"total_value\\\":null,\\\"numero_cuenta\\\":null,\\\"plantilla\\\":null}\\n\\nCAMPOS DE LA FACTURA:\\n- date: fecha de la factura en formato YYYY-MM-DD.\\n- provider: nombre del proveedor o emisor.\\n- number: número de factura o comprobante.\\n- concept: descripción breve del producto o servicio facturado.\\n- currency: código de moneda, por ejemplo COP, USD o GTQ.\\n- total_value: valor total de la factura como número, sin símbolo de moneda ni separadores de miles.\\n\\nCLASIFICACIÓN:\\n- numero_cuenta: código numérico de la cuenta contable que corresponda al gasto según el catálogo proporcionado.\\n- plantilla: debe ser EXCLUSIVAMENTE uno de estos valores: \\\"Relaciones Publicas\\\", \\\"Viaticos\\\" o \\\"Gestion Comercial\\\".\\n\\nCATÁLOGO DE CUENTAS:\\n416005000 - Educacion Prog.Software - Educación / software.\\n520518000 - Comisiones - Comisiones.\\n712010004 - Arrendamiento De Otros Espacio - Arrendamiento.\\n713595004 - Servidores - Herramientas digitales y plataformas para dictar clases de IA.\\n720506000 - Sueldos - Salarios y prestaciones de personal.\\n725515000 - Tiquetes Aereos - Gastos de viaje académicos.\\n730505003 - Estacion cafe clases IA - Alimentación para clases de IA.\\n740505001 - Serv.Externos Docencia - Servicios externos de docencia.\\n520506000 - Sueldos - Salarios y prestaciones.\\n523560002 - Medios y Herramientas Digitale - Herramientas digitales como MAX, KAI y APEX.\\n523560003 - Pautas Publicitarias - Publicidad y pauta en Meta, Instagram y Facebook.\\n523560005 - Eventos y Ferias - Eventos de posicionamiento.\\n525595000 - Otros gastos de viaje - Indriver, bus y transporte intermunicipal.\\n529595005 - Representación y Rela Públicas - Almuerzos y gastos de relacionamiento con clientes.\\n525505001 - Manutención Alimentación Equipo - Almuerzos, cenas o desayunos del equipo de AI Academy.\\n\\nREGLAS PARA LA PLANTILLA:\\n- Relaciones Publicas: gastos destinados a clientes o actividades de relacionamiento con clientes, como almuerzos, desayunos, cenas, souvenirs, obsequios y representación.\\n- Viaticos: gastos relacionados con desplazamientos y viajes, como tiquetes aéreos, transporte, hospedaje y otros gastos propios de viajes.\\n- Gestion Comercial: gastos internos del equipo y actividades comerciales que no correspondan a relaciones públicas ni a viáticos.\\n\\nREGLAS IMPORTANTES:\\n- No inventes información.\\n- Si no puedes determinar con seguridad un campo de la factura, utiliza null.\\n- Si no puedes determinar con seguridad la cuenta contable, utiliza null.\\n- Si no puedes determinar con seguridad la plantilla, utiliza null.\\n- numero_cuenta debe contener únicamente el número de la cuenta, por ejemplo 529595005.\\n- plantilla debe contener exactamente uno de los tres valores permitidos.\\n\\nEjemplo de salida:\\n{\\\"date\\\":\\\"2026-10-23\\\",\\\"provider\\\":\\\"Uber\\\",\\\"number\\\":\\\"15896\\\",\\\"concept\\\":\\\"Viaje en Uber\\\",\\\"currency\\\":\\\"GTQ\\\",\\\"total_value\\\":5.59,\\\"numero_cuenta\\\":\\\"525595000\\\",\\\"plantilla\\\":\\\"Viaticos\\\"}\"\n        },\n        {\n          \"type\": \"image_url\",\n          \"image_url\": {\n            \"url\": \"data:image/jpeg;base64,{{ $json.document.trim() }}\"\n          }\n        }\n      ]\n    }\n  ],\n  \"temperature\": 0\n}",
+        "jsonBody": "=\n{\n  \"model\": \"nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free\",\n  \"messages\": [\n    {\n      \"role\": \"user\",\n      \"content\": [\n        {\n          \"type\": \"text\",\n          \"text\": \"Analiza la factura de la imagen y extrae la información solicitada. Además, clasifica el gasto utilizando el catálogo de cuentas contables proporcionado.\\n\\nDevuelve ÚNICAMENTE un objeto JSON válido. No escribas explicaciones, comentarios, Markdown ni texto adicional.\\n\\nLa estructura obligatoria es:\\n{\\\"date\\\":null,\\\"provider\\\":null,\\\"nit\\\":null,\\\"number\\\":null,\\\"concept\\\":null,\\\"currency\\\":null,\\\"total_value\\\":null,\\\"numero_cuenta\\\":null,\\\"plantilla\\\":null}\\n\\nCAMPOS DE LA FACTURA:\\n- date: fecha de la factura en formato YYYY-MM-DD.\\n- provider: nombre del proveedor o emisor.\\n- nit: número de identificación tributaria (NIT) del proveedor o emisor de la factura. Extrae únicamente el NIT correspondiente al emisor, no el del cliente, comprador o adquirente. Conserva los dígitos y el dígito de verificación si aparece separado por guion. Devuelve el valor como texto para conservar su formato original.\\n- number: número de factura o comprobante.\\n- concept: descripción breve del producto o servicio facturado.\\n- currency: código de moneda, por ejemplo COP, USD o GTQ.\\n- total_value: valor total de la factura como número, sin símbolo de moneda ni separadores de miles.\\n\\nCLASIFICACIÓN:\\n- numero_cuenta: código numérico de la cuenta contable que corresponda al gasto según el catálogo proporcionado.\\n- plantilla: debe ser EXCLUSIVAMENTE uno de estos valores: \\\"Relaciones Publicas\\\", \\\"Viaticos\\\" o \\\"Gestion Comercial\\\".\\n\\nCATÁLOGO DE CUENTAS:\\n416005000 - Educacion Prog.Software - Educación / software.\\n520518000 - Comisiones - Comisiones.\\n712010004 - Arrendamiento De Otros Espacio - Arrendamiento.\\n713595004 - Servidores - Herramientas digitales y plataformas para dictar clases de IA.\\n720506000 - Sueldos - Salarios y prestaciones de personal.\\n725515000 - Tiquetes Aereos - Gastos de viaje académicos.\\n730505003 - Estacion cafe clases IA - Alimentación para clases de IA.\\n740505001 - Serv.Externos Docencia - Servicios externos de docencia.\\n520506000 - Sueldos - Salarios y prestaciones.\\n523560002 - Medios y Herramientas Digitale - Herramientas digitales como MAX, KAI y APEX.\\n523560003 - Pautas Publicitarias - Publicidad y pauta en Meta, Instagram y Facebook.\\n523560005 - Eventos y Ferias - Eventos de posicionamiento.\\n525595000 - Otros gastos de viaje - Indriver, bus y transporte intermunicipal.\\n529595005 - Representación y Rela Públicas - Almuerzos y gastos de relacionamiento con clientes.\\n525505001 - Manutención Alimentación Equipo - Almuerzos, cenas o desayunos del equipo de AI Academy.\\n\\nREGLAS PARA LA PLANTILLA:\\n- Relaciones Publicas: gastos destinados a clientes o actividades de relacionamiento con clientes, como almuerzos, desayunos, cenas, souvenirs, obsequios y representación.\\n- Viaticos: gastos relacionados con desplazamientos y viajes, como tiquetes aéreos, transporte, hospedaje y otros gastos propios de viajes.\\n- Gestion Comercial: gastos internos del equipo y actividades comerciales que no correspondan a relaciones públicas ni a viáticos.\\n\\nREGLAS IMPORTANTES:\\n- No inventes información.\\n- Si no puedes determinar con seguridad un campo de la factura, utiliza null.\\n- Si el NIT no aparece o no puedes identificar con seguridad el NIT del emisor, utiliza null.\\n- No confundas el NIT del emisor con el NIT del cliente o adquirente.\\n- El campo debe llamarse exactamente \\\"nit\\\". No utilices nombres alternativos como \\\"identificacion_emisor\\\", \\\"identificacion_proveedor\\\" o similares.\\n- Si no puedes determinar con seguridad la cuenta contable, utiliza null.\\n- Si no puedes determinar con seguridad la plantilla, utiliza null.\\n- numero_cuenta debe contener únicamente el número de la cuenta, por ejemplo 529595005.\\n- plantilla debe contener exactamente uno de los tres valores permitidos.\\n- No agregues campos adicionales ni modifiques los nombres de las propiedades del JSON.\\n\\nEjemplo de salida:\\n{\\\"date\\\":\\\"2026-10-23\\\",\\\"provider\\\":\\\"Uber\\\",\\\"nit\\\":\\\"900123456-7\\\",\\\"number\\\":\\\"15896\\\",\\\"concept\\\":\\\"Viaje en Uber\\\",\\\"currency\\\":\\\"COP\\\",\\\"total_value\\\":15895,\\\"numero_cuenta\\\":\\\"525595000\\\",\\\"plantilla\\\":\\\"Viaticos\\\"}\"\n        },\n        {\n          \"type\": \"image_url\",\n          \"image_url\": {\n            \"url\": \"data:image/jpeg;base64,{{ $json.document.trim() }}\"\n          }\n        }\n      ]\n    }\n  ],\n  \"temperature\": 0\n}\n",
         "options": {}
       },
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.5,
       "position": [
-        1744,
-        208
+        -608,
+        16
       ],
-      "id": "28b2e062-563b-465b-ac50-7e384fb22aed",
+      "id": "7c0d8e65-d30b-40ea-bcb2-5acea77afcc1",
       "name": "HTTP Request",
       "retryOnFail": true,
       "waitBetweenTries": 5000
@@ -238,26 +239,11 @@
       "type": "n8n-nodes-base.extractFromFile",
       "typeVersion": 1.2,
       "position": [
-        1520,
-        208
+        -832,
+        16
       ],
-      "id": "3fbbc478-1a07-481a-ab61-df7c4bd32c1e",
+      "id": "258afeab-2d38-4065-97d0-f568beee1eb3",
       "name": "Extract from File"
-    },
-    {
-      "parameters": {
-        "mode": "raw",
-        "jsonOutput": "={{ $json.choices[0].message.content }}",
-        "options": {}
-      },
-      "type": "n8n-nodes-base.set",
-      "typeVersion": 3.5,
-      "position": [
-        1968,
-        208
-      ],
-      "id": "6de3d5d1-54f0-4425-b46b-b9876b3b1e1b",
-      "name": "Edit Fields2"
     },
     {
       "parameters": {
@@ -266,16 +252,16 @@
         "binaryData": true,
         "binaryPropertyName": "={{ $('Get a file').item.binary.data }}",
         "additionalFields": {
-          "caption": "=date: {{ $json.date }}\\nProvider: {{ $json.provider }}\\nNumber: {{ $json.number }}\\nConcept: {{ $json.concept }}\\nCurrency: {{ $json.currency }}\\nTotal Value: {{ $json.total_value }}\\nPlantilla: {{ $json.plantilla }}\\nNumero Cuenta: {{ $json.numero_cuenta }}"
+          "caption": "=date: {{ $json.date }}\nProvider: {{ $json.provider }}\nNumber: {{ $json.number }}\nConcept: {{ $json.concept }}\nCurrency: {{ $json.currency }}\nTotal Value: {{ $json.total_value }}\nPlantilla: {{ $json.plantilla }}\nNumero Cuenta: {{ $json.numero_cuenta }}\nNit: {{ $json.nit }}"
         }
       },
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
       "position": [
-        3760,
-        304
+        1632,
+        32
       ],
-      "id": "65336f74-0310-4e6c-888e-07b26c2a94dd",
+      "id": "9ab18520-ecf0-47e3-9ed4-e9b365583ead",
       "name": "Send a photo message",
       "webhookId": "55c393a3-fd8e-495e-9036-0a8cbeda40f9",
       "credentials": {
@@ -357,7 +343,7 @@
             },
             {
               "id": "a638c075-81c2-492f-b828-7c04d94395cd",
-              "leftValue": "={ $json.plantilla }",
+              "leftValue": "={{ $json.plantilla }}",
               "rightValue": "",
               "operator": {
                 "type": "string",
@@ -367,7 +353,17 @@
             },
             {
               "id": "bc2140f9-ae1e-432a-98a9-245a7e1e11c4",
-              "leftValue": "={ $json.numero_cuenta }",
+              "leftValue": "={{ $json.numero_cuenta }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "empty",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "77f69a6d-9536-4f27-a998-be27208b84b9",
+              "leftValue": "={{ $json.nit }} ",
               "rightValue": "",
               "operator": {
                 "type": "string",
@@ -383,10 +379,10 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.4,
       "position": [
-        2416,
-        112
+        288,
+        -176
       ],
-      "id": "961f9f27-196c-4222-ba1c-87b078992c3c",
+      "id": "b0a6bee7-77ce-40bf-9eea-04f42054d1d1",
       "name": "If"
     },
     {
@@ -402,10 +398,10 @@
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
       "position": [
-        3088,
-        16
+        960,
+        -256
       ],
-      "id": "8c405b20-5f9f-4bec-9bd6-5c5c66d6f38d",
+      "id": "4812f174-5cb5-4e94-88fb-66b99744fbce",
       "name": "Send message and wait for response",
       "webhookId": "97e437e2-dab8-4e8a-a9c2-90d8c368c98d",
       "credentials": {
@@ -422,24 +418,24 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        2640,
-        16
+        512,
+        -256
       ],
-      "id": "b13ddc1c-6c8d-405e-a79a-0a2206e8f71f",
+      "id": "8140a8d7-217a-40bb-86d7-98b116986302",
       "name": "Code in JavaScript",
       "alwaysOutputData": true
     },
     {
       "parameters": {
-        "jsCode": "const nombres = {\n  date: 'date',\n  provider: 'provider',\n  number: 'number',\n  concept: 'concept',\n  currency: 'currency',\n  total_value: 'total_value',\n  plantilla: 'plantilla',\n  numero_cuenta: 'numero_cuenta'\n};\n\nconst campos = $json.datosFaltantes.map(campo => ({\n  fieldLabel: nombres[campo] ?? campo,\n  placeholder: campo === 'date' ? 'YYYY-MM-DD' : '',\n  requiredField: true\n}));\n\nreturn [{\n  json: {\n    $json,\n    camposFormulario: campos\n  }\n}];"
+        "jsCode": "const nombres = {\n  date: 'date',\n  provider: 'provider',\n  number: 'number',\n  concept: 'concept',\n  currency: 'currency',\n  total_value: 'total_value',\n  plantilla: 'plantilla',\n  numero_cuenta: 'numero_cuenta',\n  nit: 'nit'\n};\n\nconst campos = $json.datosFaltantes.map(campo => ({\n  fieldLabel: nombres[campo] ?? campo,\n  placeholder: campo === 'date' ? 'YYYY-MM-DD' : '',\n  requiredField: true\n}));\n\nreturn [{\n  json: {\n    $json,\n    camposFormulario: campos\n  }\n}];"
       },
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        2864,
-        16
+        736,
+        -256
       ],
-      "id": "9848923b-acd7-4508-a2b9-82ac5a5ece4d",
+      "id": "44063b38-66c9-4844-8266-120b87918c91",
       "name": "Code in JavaScript1"
     },
     {
@@ -449,10 +445,10 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        3312,
-        16
+        1184,
+        -256
       ],
-      "id": "f560774f-33a3-4f1e-b0d6-216cc512134f",
+      "id": "c1767b16-827d-43e0-aa5e-34256f9286a9",
       "name": "Code in JavaScript2"
     },
     {
@@ -462,16 +458,16 @@
         "binaryData": true,
         "binaryPropertyName": "={{ $('Get a file').item.binary.data }}",
         "additionalFields": {
-          "caption": "=date: {{ $json.date }}\\nProvider: {{ $json.provider }}\\nNumber: {{ $json.number }}\\nConcept: {{ $json.concept }}\\nCurrency: {{ $json.currency }}\\nTotal Value: {{ $json.total_value }}\\nPlantilla: {{ $json.plantilla }}\\nNumero Cuenta: {{ $json.numero_cuenta }}"
+          "caption": "=date: {{ $json.date }}\nProvider: {{ $json.provider }}\nNumber: {{ $json.number }}\nConcept: {{ $json.concept }}\nCurrency: {{ $json.currency }}\nTotal Value: {{ $json.total_value }}\nPlantilla: {{ $json.plantilla }}\nNumero Cuenta: {{ $json.numero_cuenta }}\nNit: {{ $json.nit }}"
         }
       },
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
       "position": [
-        3760,
-        -80
+        1632,
+        -352
       ],
-      "id": "a1891085-7723-427b-80eb-8befc8cbba6b",
+      "id": "ff4a3d5f-6a77-46a3-b4a0-1a3713a85d21",
       "name": "Send a photo message1",
       "webhookId": "55c393a3-fd8e-495e-9036-0a8cbeda40f9",
       "credentials": {
@@ -484,16 +480,16 @@
     {
       "parameters": {
         "operation": "executeQuery",
-        "query": "INSERT INTO legalizaciones\n  (fecha, provider, numero, concepto, moneda, total_valor, plantilla, numero_cuenta)\nVALUES (\n  '{{ $json.date }}',\n  '{{ String($json.provider).replace(/'/g, \"''\") }}',\n  '{{ String($json.number).replace(/'/g, \"''\") }}',\n  '{{ String($json.concept).replace(/'/g, \"''\") }}',\n  '{{ $json.currency }}',\n  {{ Number($json.total_value) }},\n  '{{ String($json.plantilla).replace(/'/g, \"''\") }}',\n  '{{ String($json.numero_cuenta).replace(/'/g, \"''\") }}'\n);",
+        "query": "INSERT INTO legalizaciones\n  (fecha, provider, numero, concepto, moneda, total_valor, plantilla, numero_cuenta, nit)\nVALUES (\n  '{{ $json.date }}',\n  '{{ String($json.provider).replace(/'/g, \"''\") }}',\n  '{{ String($json.number).replace(/'/g, \"''\") }}',\n  '{{ String($json.concept).replace(/'/g, \"''\") }}',\n  '{{ $json.currency }}',\n  {{ Number($json.total_value) }},\n  '{{ String($json.plantilla).replace(/'/g, \"''\") }}',\n  '{{ String($json.numero_cuenta).replace(/'/g, \"''\") }}',\n  '{{ String($json.nit).replace(/'/g, \"''\") }}'\n);",
         "options": {}
       },
       "type": "n8n-nodes-base.mySql",
       "typeVersion": 2.5,
       "position": [
-        4656,
-        112
+        2528,
+        -176
       ],
-      "id": "2377bc9e-3d2b-4ded-85ef-75e23ad3a0bd",
+      "id": "0cc8b266-f643-45c5-9274-299ac3c5acce",
       "name": "Execute a SQL query",
       "credentials": {
         "mySql": {
@@ -507,10 +503,10 @@
       "type": "n8n-nodes-base.merge",
       "typeVersion": 3.2,
       "position": [
-        4208,
-        112
+        2080,
+        -176
       ],
-      "id": "e8487a58-a517-4e00-aa14-64d67e717aa8",
+      "id": "d8cac553-6b0c-4e83-860e-90ac5b002f27",
       "name": "Merge1"
     },
     {
@@ -522,10 +518,10 @@
       "type": "n8n-nodes-base.mySql",
       "typeVersion": 2.5,
       "position": [
-        4880,
-        112
+        2752,
+        -32
       ],
-      "id": "e4b655be-1872-4c0c-9908-27c7ebfecec5",
+      "id": "d9ba8b49-3bad-4657-be8c-b973fda441cc",
       "name": "Execute a SQL query1",
       "credentials": {
         "mySql": {
@@ -585,6 +581,12 @@
               "name": "plantilla",
               "value": "={{ $('If').item.json.plantilla }}",
               "type": "string"
+            },
+            {
+              "id": "b3b73f49-a62c-4f29-8e8d-f22b56409fd6",
+              "name": "nit",
+              "value": "={{ $('If').item.json.plantilla }}",
+              "type": "string"
             }
           ]
         },
@@ -593,10 +595,10 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.5,
       "position": [
-        3984,
-        304
+        1856,
+        32
       ],
-      "id": "f157dac4-f7bb-468b-b13f-64764af2129e",
+      "id": "35d4df96-1838-4371-9151-a1a50da14197",
       "name": "Edit Fields3"
     },
     {
@@ -650,6 +652,12 @@
               "name": "plantilla",
               "value": "={{ $('Code in JavaScript2').item.json.plantilla }}",
               "type": "string"
+            },
+            {
+              "id": "70739011-4cf2-402e-ab02-00f26a175631",
+              "name": "nit",
+              "value": "={{ $('Code in JavaScript2').item.json.nit }}",
+              "type": "string"
             }
           ]
         },
@@ -658,10 +666,10 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.5,
       "position": [
-        3984,
-        16
+        1856,
+        -256
       ],
-      "id": "a19f1514-7040-404f-af19-32ecaa456540",
+      "id": "f281cbd9-ab21-49cf-aeb5-0bf0c311e0f8",
       "name": "Edit Fields4"
     },
     {
@@ -715,6 +723,12 @@
               "name": "currency",
               "value": "={{ $json.currency }}",
               "type": "string"
+            },
+            {
+              "id": "4f3a8cc6-6a75-46db-b967-a29e72e122fe",
+              "name": "nit",
+              "value": "={{ $json.nit }}",
+              "type": "string"
             }
           ]
         },
@@ -723,17 +737,17 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.5,
       "position": [
-        4432,
-        112
+        2304,
+        -176
       ],
-      "id": "71649bef-973c-43bc-a76b-75d4e327b88c",
+      "id": "51ce5047-3320-419f-becc-dcddd530145e",
       "name": "Edit Fields5"
     },
     {
       "parameters": {
         "operation": "sendAndWait",
         "chatId": "={{ $('Chat ID').item.json['Chat ID'] }}",
-        "message": "Hola, parece que no enviaste una imagen o un documento, por lo que supongo que requieres el Exel con los soportes. por favor indicame cual nececitas ",
+        "message": "Hola, parece que no enviaste una imagen o un documento, por lo que supongo que requieres el Excel con los soportes. por favor indicame cual nececitas ",
         "responseType": "customForm",
         "formFields": {
           "values": [
@@ -762,10 +776,10 @@
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
       "position": [
-        848,
+        -1728,
         688
       ],
-      "id": "4f555ac2-893c-483e-b8b1-ceefd2624d7e",
+      "id": "d144e922-3847-4326-851f-c0bacede47d3",
       "name": "Send message and wait for response1",
       "webhookId": "8050d468-aa61-430c-8fe1-6e3901536ee3",
       "credentials": {
@@ -852,10 +866,10 @@
       "type": "n8n-nodes-base.switch",
       "typeVersion": 3.5,
       "position": [
-        1072,
+        -1504,
         672
       ],
-      "id": "9f93d2d5-d2dc-4287-a230-1d2dbeebab25",
+      "id": "4c69e929-d934-4376-a537-ec11c1a707ef",
       "name": "Switch1"
     },
     {
@@ -906,10 +920,10 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.4,
       "position": [
-        3536,
-        16
+        1408,
+        -256
       ],
-      "id": "e4660452-3580-4178-9400-eb20ee0f1fab",
+      "id": "075069ef-d9ec-42fe-bbab-16412e8b9f75",
       "name": "If1"
     },
     {
@@ -919,16 +933,16 @@
         "binaryData": true,
         "binaryPropertyName": "={{ $('Get a file').item.binary.data }}",
         "additionalFields": {
-          "caption": "=date: {{ $json.date }}\\nProvider: {{ $json.provider }}\\nNumber: {{ $json.number }}\\nConcept: {{ $json.concept }}\\nCurrency: {{ $json.currency }}\\nTotal Value: {{ $json.total_value }}\\nPlantilla: {{ $json.plantilla }}\\nNumero Cuenta: {{ $json.numero_cuenta }}"
+          "caption": "=date: {{ $json.date }}\nProvider: {{ $json.provider }}\nNumber: {{ $json.number }}\nConcept: {{ $json.concept }}\nCurrency: {{ $json.currency }}\nTotal Value: {{ $json.total_value }}\nPlantilla: {{ $json.plantilla }}\nNumero Cuenta: {{ $json.numero_cuenta }}\nNit: {{ $json.nit }}"
         }
       },
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
       "position": [
-        3760,
-        112
+        1632,
+        -160
       ],
-      "id": "8894222f-cb7b-4f6c-87d4-4206ffee9dc1",
+      "id": "1ad44f2d-d97e-4bc5-9653-79e8db9e375f",
       "name": "Send a document",
       "webhookId": "55c393a3-fd8e-495e-9036-0a8cbeda40f9",
       "credentials": {
@@ -947,10 +961,10 @@
       "type": "n8n-nodes-base.mySql",
       "typeVersion": 2.5,
       "position": [
-        1296,
+        -1296,
         496
       ],
-      "id": "8b655c85-035f-47d9-89ce-360a95d95a46",
+      "id": "378ccfcb-6b49-4e2c-95e1-addc7169c797",
       "name": "Execute a SQL query2",
       "credentials": {
         "mySql": {
@@ -966,27 +980,29 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        1520,
+        -1072,
         496
       ],
-      "id": "5522d257-b03c-47cc-900b-76dce195ea73",
+      "id": "5b24fa40-a389-47e3-987c-484dfeec4cb3",
       "name": "Code in JavaScript3"
     },
     {
       "parameters": {
         "operation": "executeQuery",
         "query": "SELECT * from legalizaciones\nwhere plantilla = 'Relaciones Publicas'",
-        "options": {}
+        "options": {
+          "detailedOutput": true
+        }
       },
       "type": "n8n-nodes-base.mySql",
       "typeVersion": 2.5,
       "position": [
-        1744,
+        -848,
         496
       ],
-      "id": "7c6d2bc2-9087-4cc3-ba17-7fd897859a80",
+      "id": "f8bcf033-29ee-4363-bf27-3a05165e7026",
       "name": "Execute a SQL query3",
-      "alwaysOutputData": true,
+      "alwaysOutputData": false,
       "credentials": {
         "mySql": {
           "id": "neu6b6HSr22g4BmJ",
@@ -1003,10 +1019,10 @@
       "type": "n8n-nodes-base.mySql",
       "typeVersion": 2.5,
       "position": [
-        1296,
+        -1296,
         688
       ],
-      "id": "1fca8ab0-ce76-405e-8ea6-994a74b06b5d",
+      "id": "32d85442-fd07-4079-aae8-b30b7c82e6ee",
       "name": "Execute a SQL query4",
       "credentials": {
         "mySql": {
@@ -1022,10 +1038,10 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        1520,
+        -1072,
         688
       ],
-      "id": "9fe94698-dee6-450a-9452-a3c7c7897002",
+      "id": "aa1bad09-c771-4ea7-aaf3-64fec326e184",
       "name": "Code in JavaScript4"
     },
     {
@@ -1039,10 +1055,10 @@
       "type": "n8n-nodes-base.mySql",
       "typeVersion": 2.5,
       "position": [
-        1744,
+        -848,
         688
       ],
-      "id": "f1a46ac2-3fbf-4694-9c7c-1d2cee02b63b",
+      "id": "5581a7ba-e197-41fa-8998-b7649da7edc2",
       "name": "Execute a SQL query5",
       "credentials": {
         "mySql": {
@@ -1060,10 +1076,10 @@
       "type": "n8n-nodes-base.mySql",
       "typeVersion": 2.5,
       "position": [
-        1296,
+        -1296,
         880
       ],
-      "id": "15b1e0e4-9090-490a-9794-333d320e7617",
+      "id": "8377582b-cdf9-4f09-bdf4-76a4d3022615",
       "name": "Execute a SQL query6",
       "credentials": {
         "mySql": {
@@ -1079,25 +1095,27 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        1520,
+        -1072,
         880
       ],
-      "id": "1497aaf3-4c36-4e15-8252-4f0863feae92",
+      "id": "9352f925-e997-435c-9feb-6eb44724d4fd",
       "name": "Code in JavaScript5"
     },
     {
       "parameters": {
         "operation": "executeQuery",
-        "query": "SELECT * from legalizaciones\nwhere plantilla = 'Relaciones Publicas'",
-        "options": {}
+        "query": "SELECT * from legalizaciones\nwhere plantilla = 'Viaticos'",
+        "options": {
+          "detailedOutput": true
+        }
       },
       "type": "n8n-nodes-base.mySql",
       "typeVersion": 2.5,
       "position": [
-        1744,
+        -848,
         880
       ],
-      "id": "b1e0975f-3e7e-4a0b-a8b2-cf19bd303606",
+      "id": "0038ee28-53c3-497e-9069-52ba63e99c07",
       "name": "Execute a SQL query7",
       "credentials": {
         "mySql": {
@@ -1108,39 +1126,6 @@
     },
     {
       "parameters": {
-        "conditions": {
-          "options": {
-            "caseSensitive": true,
-            "leftValue": "",
-            "typeValidation": "strict",
-            "version": 4
-          },
-          "conditions": [
-            {
-              "id": "dba26a42-5dd8-4a61-a3ee-f6b6e44747ec",
-              "leftValue": "={{ new Date($json.date) }}\n",
-              "rightValue": "={{ $now.minus({ days: 7 }).startOf('day') }}",
-              "operator": {
-                "type": "dateTime",
-                "operation": "before"
-              }
-            }
-          ],
-          "combinator": "and"
-        },
-        "options": {}
-      },
-      "type": "n8n-nodes-base.if",
-      "typeVersion": 2.4,
-      "position": [
-        2192,
-        208
-      ],
-      "id": "f800d6c9-e067-42d8-a802-350176dd0a01",
-      "name": "If2"
-    },
-    {
-      "parameters": {
         "chatId": "={{ $('Chat ID').item.json['Chat ID'] }}",
         "text": "La factura es del mes pasado, no se puede registrar",
         "additionalFields": {}
@@ -1148,10 +1133,10 @@
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
       "position": [
-        2416,
-        304
+        288,
+        -32
       ],
-      "id": "817e6546-cc55-437a-850e-e36ed44624fa",
+      "id": "df981073-ae36-4482-a228-67c69aa0ce02",
       "name": "Send a text message",
       "webhookId": "4a153956-bb46-4923-8180-28ead6887140",
       "credentials": {
@@ -1173,7 +1158,7 @@
           "conditions": [
             {
               "id": "f5d23e5e-f22e-460b-aff2-5c6dd9861c59",
-              "leftValue": "={{ $json }}",
+              "leftValue": "={{ $('Merge2').item.json }}",
               "rightValue": "",
               "operator": {
                 "type": "object",
@@ -1190,10 +1175,10 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.4,
       "position": [
-        1968,
+        48,
         688
       ],
-      "id": "2d8e10c7-da87-4237-a30a-d7fda0820e51",
+      "id": "5452c133-bbb7-4b07-bd3d-f234ace7db4f",
       "name": "If3"
     },
     {
@@ -1210,12 +1195,12 @@
             },
             {
               "name": "gastos",
-              "value": "={{ JSON.stringify($('Execute a SQL query5').first().json.data) }}"
+              "value": "={{ JSON.stringify($('Merge2').first().json.data) }}"
             },
             {
               "parameterType": "formBinaryData",
               "name": "archivo",
-              "inputDataFieldName": "={{  $('Code in JavaScript4').item.binary.data }}"
+              "inputDataFieldName": "=data"
             }
           ]
         },
@@ -1224,10 +1209,10 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.5,
       "position": [
-        2192,
-        496
+        272,
+        608
       ],
-      "id": "d171d351-a3cd-4a40-9ecf-66723786c2f0",
+      "id": "05979b66-39d7-4148-8bad-b4ece2266b96",
       "name": "HTTP Request2",
       "alwaysOutputData": true
     },
@@ -1241,10 +1226,10 @@
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
       "position": [
-        2416,
-        496
+        496,
+        608
       ],
-      "id": "0d0b6e46-aeaa-4b6f-b970-aedd8484d26a",
+      "id": "40adea53-19b9-41fb-bd5a-55115c7ce80f",
       "name": "Send a document1",
       "webhookId": "bee4851c-e4b3-43a2-b083-dbb267f8b39c",
       "credentials": {
@@ -1263,10 +1248,10 @@
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
       "position": [
-        2192,
-        784
+        272,
+        816
       ],
-      "id": "6465a0c2-7707-4630-8148-a32a01e39ca2",
+      "id": "45cc3332-b4bc-45c8-9895-b3c10931bbe0",
       "name": "Send a text message1",
       "webhookId": "56c0ddff-451b-4940-b3f0-c920b298b743",
       "credentials": {
@@ -1275,6 +1260,160 @@
           "name": "Telegram account"
         }
       }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "dba26a42-5dd8-4a61-a3ee-f6b6e44747ec",
+              "leftValue": "={{ new Date($json.date) }}\n",
+              "rightValue": "={{ $now.plus({ months: 1 }).startOf('month').plus({ days: 4 }).endOf('day') }}",
+              "operator": {
+                "type": "dateTime",
+                "operation": "before"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        64,
+        -112
+      ],
+      "id": "e3174c8e-54d1-4bda-af1f-72d6845315c2",
+      "name": "If2"
+    },
+    {
+      "parameters": {
+        "authentication": "apiKey",
+        "outputFormat": "jpg"
+      },
+      "type": "@cloudconvert/n8n-nodes-cloudconvert.cloudConvert",
+      "typeVersion": 1.1,
+      "position": [
+        -1056,
+        16
+      ],
+      "id": "50677943-de37-461f-ac62-f88193158f45",
+      "name": "Convert a file",
+      "credentials": {
+        "cloudConvertApi": {
+          "id": "PvyuhDirbNm6Q7zm",
+          "name": "CloudConvert account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        -384,
+        16
+      ],
+      "id": "392eb0fb-2810-4522-91ef-fd9eb112d349",
+      "name": "Loop Over Items"
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ $json.choices[0].message.content }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        -160,
+        -112
+      ],
+      "id": "7a3b19b2-901a-4317-99fb-199db321d56b",
+      "name": "Edit Fields2"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Chat ID').item.json['Chat ID'] }}",
+        "text": "He guardado los/el registro/s exitosamente",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        -160,
+        -304
+      ],
+      "id": "ab4be5a6-a61a-485b-acc0-1d5cae1ccb62",
+      "name": "Send a text message2",
+      "webhookId": "03c8bcda-60ce-4b5e-864a-59146a1758c4",
+      "credentials": {
+        "telegramApi": {
+          "id": "XKzBPSNtD9H2y91r",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "numberInputs": 3
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        -624,
+        672
+      ],
+      "id": "04a8f8d6-3b2f-4401-868b-f86db01da87f",
+      "name": "Merge2"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "7cf250dc-d60b-4ee1-87de-7d1fc48d424b",
+              "name": "data",
+              "value": "={{ $('Code in JavaScript3').isExecuted ? $('Code in JavaScript3').item.binary.data.data : $('Code in JavaScript4').isExecuted ? $('Code in JavaScript4').item.binary.data.data : $('Code in JavaScript5').item.binary.data.data }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        -400,
+        688
+      ],
+      "id": "0bd6b6a7-f4ee-4eae-99e0-2b3c5a9e4cd2",
+      "name": "Edit Fields6"
+    },
+    {
+      "parameters": {
+        "operation": "toBinary",
+        "sourceProperty": "=data",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.1,
+      "position": [
+        -176,
+        688
+      ],
+      "id": "26ea01b8-70fd-420d-b42b-f2938a675398",
+      "name": "Convert to File"
     }
   ],
   "pinData": {},
@@ -1363,7 +1502,7 @@
       "main": [
         [
           {
-            "node": "Extract from File",
+            "node": "Convert a file",
             "type": "main",
             "index": 0
           }
@@ -1374,7 +1513,7 @@
       "main": [
         [
           {
-            "node": "Edit Fields2",
+            "node": "Loop Over Items",
             "type": "main",
             "index": 0
           }
@@ -1392,11 +1531,11 @@
         ]
       ]
     },
-    "Edit Fields2": {
+    "Send a photo message": {
       "main": [
         [
           {
-            "node": "If2",
+            "node": "Edit Fields3",
             "type": "main",
             "index": 0
           }
@@ -1465,22 +1604,22 @@
         ]
       ]
     },
-    "Send a photo message": {
+    "Send a photo message1": {
       "main": [
         [
           {
-            "node": "Edit Fields3",
+            "node": "Edit Fields4",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Send a photo message1": {
+    "Execute a SQL query": {
       "main": [
         [
           {
-            "node": "Edit Fields4",
+            "node": "Execute a SQL query1",
             "type": "main",
             "index": 0
           }
@@ -1498,11 +1637,11 @@
         ]
       ]
     },
-    "Execute a SQL query": {
+    "Execute a SQL query1": {
       "main": [
         [
           {
-            "node": "Execute a SQL query1",
+            "node": "Loop Over Items",
             "type": "main",
             "index": 0
           }
@@ -1553,6 +1692,31 @@
         ]
       ]
     },
+    "Switch1": {
+      "main": [
+        [
+          {
+            "node": "Execute a SQL query2",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Execute a SQL query4",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Execute a SQL query6",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
     "If1": {
       "main": [
         [
@@ -1576,31 +1740,6 @@
         [
           {
             "node": "Edit Fields4",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Switch1": {
-      "main": [
-        [
-          {
-            "node": "Execute a SQL query2",
-            "type": "main",
-            "index": 0
-          }
-        ],
-        [
-          {
-            "node": "Execute a SQL query4",
-            "type": "main",
-            "index": 0
-          }
-        ],
-        [
-          {
-            "node": "Execute a SQL query6",
             "type": "main",
             "index": 0
           }
@@ -1633,7 +1772,7 @@
       "main": [
         [
           {
-            "node": "If3",
+            "node": "Merge2",
             "type": "main",
             "index": 0
           }
@@ -1666,9 +1805,9 @@
       "main": [
         [
           {
-            "node": "If3",
+            "node": "Merge2",
             "type": "main",
-            "index": 0
+            "index": 1
           }
         ]
       ]
@@ -1699,25 +1838,18 @@
       "main": [
         [
           {
-            "node": "If3",
+            "node": "Merge2",
             "type": "main",
-            "index": 0
+            "index": 2
           }
         ]
       ]
     },
-    "If2": {
+    "Send a text message": {
       "main": [
         [
           {
-            "node": "If",
-            "type": "main",
-            "index": 0
-          }
-        ],
-        [
-          {
-            "node": "Send a text message",
+            "node": "Loop Over Items",
             "type": "main",
             "index": 0
           }
@@ -1752,6 +1884,97 @@
           }
         ]
       ]
+    },
+    "If2": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send a text message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Convert a file": {
+      "main": [
+        [
+          {
+            "node": "Extract from File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items": {
+      "main": [
+        [
+          {
+            "node": "Send a text message2",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Edit Fields2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields2": {
+      "main": [
+        [
+          {
+            "node": "If2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge2": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields6",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields6": {
+      "main": [
+        [
+          {
+            "node": "Convert to File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Convert to File": {
+      "main": [
+        [
+          {
+            "node": "If3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
     }
   },
   "active": true,
@@ -1759,7 +1982,7 @@
     "executionOrder": "v1",
     "binaryMode": "separate"
   },
-  "versionId": "db7cebb9-ea44-45af-a81a-f3a409ee7b92",
+  "versionId": "681afeb1-cf64-4e0c-8dc0-9241b0061542",
   "meta": {
     "templateCredsSetupCompleted": true,
     "instanceId": "738a77feceb8db5a1e3067205bbfe710d79ee636b8e49a14f5c781fc99d42e24"
