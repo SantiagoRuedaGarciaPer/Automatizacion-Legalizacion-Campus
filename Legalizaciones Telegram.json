@@ -1,5 +1,4 @@
 {
-  "name": "Legalizaciones Telegram",
   "nodes": [
     {
       "parameters": {
@@ -18,7 +17,7 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.5,
       "position": [
-        -2176,
+        -2112,
         400
       ],
       "id": "fc3b4aa2-71b7-4f69-bfe4-c33108e902d1",
@@ -34,7 +33,7 @@
       "type": "n8n-nodes-base.telegramTrigger",
       "typeVersion": 1.5,
       "position": [
-        -2400,
+        -2304,
         400
       ],
       "id": "2fe3caf8-2b7a-47c2-bc80-41d43e596c05",
@@ -127,7 +126,7 @@
       "type": "n8n-nodes-base.switch",
       "typeVersion": 3.5,
       "position": [
-        -1952,
+        -1728,
         384
       ],
       "id": "4bf7716d-4f9f-43c2-acab-c75b388b1376",
@@ -142,7 +141,7 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.5,
       "position": [
-        -1728,
+        -1504,
         -80
       ],
       "id": "0fbc46ba-1f3d-4a61-875c-c6f2fdee534b",
@@ -157,7 +156,7 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.5,
       "position": [
-        -1728,
+        -1504,
         208
       ],
       "id": "3e0011cd-b43b-4b62-8e84-7a8facac6c5b",
@@ -168,12 +167,11 @@
       "type": "n8n-nodes-base.merge",
       "typeVersion": 3.2,
       "position": [
-        -1504,
+        -1280,
         16
       ],
       "id": "9b5a7c74-3139-4050-b5ae-47baebabd84f",
-      "name": "Merge",
-      "disabled": true
+      "name": "Merge"
     },
     {
       "parameters": {
@@ -184,7 +182,7 @@
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
       "position": [
-        -1280,
+        -1056,
         16
       ],
       "id": "e3d127e2-e415-4b8f-952a-bf825ed19603",
@@ -222,7 +220,7 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.5,
       "position": [
-        -608,
+        -384,
         16
       ],
       "id": "7c0d8e65-d30b-40ea-bcb2-5acea77afcc1",
@@ -239,7 +237,7 @@
       "type": "n8n-nodes-base.extractFromFile",
       "typeVersion": 1.2,
       "position": [
-        -832,
+        -608,
         16
       ],
       "id": "258afeab-2d38-4065-97d0-f568beee1eb3",
@@ -258,7 +256,7 @@
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
       "position": [
-        1632,
+        1856,
         32
       ],
       "id": "9ab18520-ecf0-47e3-9ed4-e9b365583ead",
@@ -379,7 +377,7 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.4,
       "position": [
-        288,
+        512,
         -176
       ],
       "id": "b0a6bee7-77ce-40bf-9eea-04f42054d1d1",
@@ -398,7 +396,7 @@
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
       "position": [
-        960,
+        1184,
         -256
       ],
       "id": "4812f174-5cb5-4e94-88fb-66b99744fbce",
@@ -418,7 +416,7 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        512,
+        736,
         -256
       ],
       "id": "8140a8d7-217a-40bb-86d7-98b116986302",
@@ -432,7 +430,7 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        736,
+        960,
         -256
       ],
       "id": "44063b38-66c9-4844-8266-120b87918c91",
@@ -445,7 +443,7 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        1184,
+        1408,
         -256
       ],
       "id": "c1767b16-827d-43e0-aa5e-34256f9286a9",
@@ -464,7 +462,7 @@
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
       "position": [
-        1632,
+        1856,
         -352
       ],
       "id": "ff4a3d5f-6a77-46a3-b4a0-1a3713a85d21",
@@ -486,7 +484,7 @@
       "type": "n8n-nodes-base.mySql",
       "typeVersion": 2.5,
       "position": [
-        2528,
+        2752,
         -176
       ],
       "id": "0cc8b266-f643-45c5-9274-299ac3c5acce",
@@ -503,7 +501,7 @@
       "type": "n8n-nodes-base.merge",
       "typeVersion": 3.2,
       "position": [
-        2080,
+        2304,
         -176
       ],
       "id": "d8cac553-6b0c-4e83-860e-90ac5b002f27",
@@ -518,7 +516,7 @@
       "type": "n8n-nodes-base.mySql",
       "typeVersion": 2.5,
       "position": [
-        2752,
+        2976,
         -32
       ],
       "id": "d9ba8b49-3bad-4657-be8c-b973fda441cc",
@@ -595,7 +593,7 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.5,
       "position": [
-        1856,
+        2080,
         32
       ],
       "id": "35d4df96-1838-4371-9151-a1a50da14197",
@@ -666,7 +664,7 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.5,
       "position": [
-        1856,
+        2080,
         -256
       ],
       "id": "f281cbd9-ab21-49cf-aeb5-0bf0c311e0f8",
@@ -737,7 +735,7 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.5,
       "position": [
-        2304,
+        2528,
         -176
       ],
       "id": "51ce5047-3320-419f-becc-dcddd530145e",
@@ -776,7 +774,7 @@
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
       "position": [
-        -1728,
+        -1504,
         688
       ],
       "id": "d144e922-3847-4326-851f-c0bacede47d3",
@@ -866,7 +864,7 @@
       "type": "n8n-nodes-base.switch",
       "typeVersion": 3.5,
       "position": [
-        -1504,
+        -1280,
         672
       ],
       "id": "4c69e929-d934-4376-a537-ec11c1a707ef",
@@ -920,7 +918,7 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.4,
       "position": [
-        1408,
+        1632,
         -256
       ],
       "id": "075069ef-d9ec-42fe-bbab-16412e8b9f75",
@@ -939,7 +937,7 @@
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
       "position": [
-        1632,
+        1856,
         -160
       ],
       "id": "1ad44f2d-d97e-4bc5-9653-79e8db9e375f",
@@ -961,8 +959,8 @@
       "type": "n8n-nodes-base.mySql",
       "typeVersion": 2.5,
       "position": [
-        -1296,
-        496
+        -1056,
+        400
       ],
       "id": "378ccfcb-6b49-4e2c-95e1-addc7169c797",
       "name": "Execute a SQL query2",
@@ -980,8 +978,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        -1072,
-        496
+        -832,
+        400
       ],
       "id": "5b24fa40-a389-47e3-987c-484dfeec4cb3",
       "name": "Code in JavaScript3"
@@ -997,8 +995,8 @@
       "type": "n8n-nodes-base.mySql",
       "typeVersion": 2.5,
       "position": [
-        -848,
-        496
+        -608,
+        400
       ],
       "id": "f8bcf033-29ee-4363-bf27-3a05165e7026",
       "name": "Execute a SQL query3",
@@ -1019,8 +1017,8 @@
       "type": "n8n-nodes-base.mySql",
       "typeVersion": 2.5,
       "position": [
-        -1296,
-        688
+        -1056,
+        592
       ],
       "id": "32d85442-fd07-4079-aae8-b30b7c82e6ee",
       "name": "Execute a SQL query4",
@@ -1038,8 +1036,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        -1072,
-        688
+        -832,
+        592
       ],
       "id": "aa1bad09-c771-4ea7-aaf3-64fec326e184",
       "name": "Code in JavaScript4"
@@ -1055,8 +1053,8 @@
       "type": "n8n-nodes-base.mySql",
       "typeVersion": 2.5,
       "position": [
-        -848,
-        688
+        -608,
+        592
       ],
       "id": "5581a7ba-e197-41fa-8998-b7649da7edc2",
       "name": "Execute a SQL query5",
@@ -1076,8 +1074,8 @@
       "type": "n8n-nodes-base.mySql",
       "typeVersion": 2.5,
       "position": [
-        -1296,
-        880
+        -1056,
+        784
       ],
       "id": "8377582b-cdf9-4f09-bdf4-76a4d3022615",
       "name": "Execute a SQL query6",
@@ -1095,8 +1093,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        -1072,
-        880
+        -832,
+        784
       ],
       "id": "9352f925-e997-435c-9feb-6eb44724d4fd",
       "name": "Code in JavaScript5"
@@ -1112,8 +1110,8 @@
       "type": "n8n-nodes-base.mySql",
       "typeVersion": 2.5,
       "position": [
-        -848,
-        880
+        -608,
+        784
       ],
       "id": "0038ee28-53c3-497e-9069-52ba63e99c07",
       "name": "Execute a SQL query7",
@@ -1133,7 +1131,7 @@
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
       "position": [
-        288,
+        512,
         -32
       ],
       "id": "df981073-ae36-4482-a228-67c69aa0ce02",
@@ -1175,8 +1173,8 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.4,
       "position": [
-        48,
-        688
+        288,
+        592
       ],
       "id": "5452c133-bbb7-4b07-bd3d-f234ace7db4f",
       "name": "If3"
@@ -1209,8 +1207,8 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.5,
       "position": [
-        272,
-        608
+        512,
+        496
       ],
       "id": "05979b66-39d7-4148-8bad-b4ece2266b96",
       "name": "HTTP Request2",
@@ -1226,8 +1224,8 @@
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
       "position": [
-        496,
-        608
+        736,
+        496
       ],
       "id": "40adea53-19b9-41fb-bd5a-55115c7ce80f",
       "name": "Send a document1",
@@ -1248,8 +1246,8 @@
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
       "position": [
-        272,
-        816
+        512,
+        784
       ],
       "id": "45cc3332-b4bc-45c8-9895-b3c10931bbe0",
       "name": "Send a text message1",
@@ -1288,7 +1286,7 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.4,
       "position": [
-        64,
+        288,
         -112
       ],
       "id": "e3174c8e-54d1-4bda-af1f-72d6845315c2",
@@ -1302,7 +1300,7 @@
       "type": "@cloudconvert/n8n-nodes-cloudconvert.cloudConvert",
       "typeVersion": 1.1,
       "position": [
-        -1056,
+        -832,
         16
       ],
       "id": "50677943-de37-461f-ac62-f88193158f45",
@@ -1321,7 +1319,7 @@
       "type": "n8n-nodes-base.splitInBatches",
       "typeVersion": 3,
       "position": [
-        -384,
+        -160,
         16
       ],
       "id": "392eb0fb-2810-4522-91ef-fd9eb112d349",
@@ -1336,7 +1334,7 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.5,
       "position": [
-        -160,
+        64,
         -112
       ],
       "id": "7a3b19b2-901a-4317-99fb-199db321d56b",
@@ -1351,12 +1349,13 @@
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
       "position": [
-        -160,
+        64,
         -304
       ],
       "id": "ab4be5a6-a61a-485b-acc0-1d5cae1ccb62",
       "name": "Send a text message2",
       "webhookId": "03c8bcda-60ce-4b5e-864a-59146a1758c4",
+      "executeOnce": true,
       "credentials": {
         "telegramApi": {
           "id": "XKzBPSNtD9H2y91r",
@@ -1371,8 +1370,8 @@
       "type": "n8n-nodes-base.merge",
       "typeVersion": 3.2,
       "position": [
-        -624,
-        672
+        -384,
+        576
       ],
       "id": "04a8f8d6-3b2f-4401-868b-f86db01da87f",
       "name": "Merge2"
@@ -1394,8 +1393,8 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.5,
       "position": [
-        -400,
-        688
+        -160,
+        592
       ],
       "id": "0bd6b6a7-f4ee-4eae-99e0-2b3c5a9e4cd2",
       "name": "Edit Fields6"
@@ -1409,20 +1408,42 @@
       "type": "n8n-nodes-base.convertToFile",
       "typeVersion": 1.1,
       "position": [
-        -176,
-        688
+        64,
+        592
       ],
       "id": "26ea01b8-70fd-420d-b42b-f2938a675398",
       "name": "Convert to File"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Chat ID').item.json['Chat ID'] }}",
+        "text": "Estoy analizando el archivo que me pasaste... esto puede tardar unos minutos",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        -1920,
+        400
+      ],
+      "id": "619b0959-54f6-40e2-b7b5-7342b17d86ce",
+      "name": "Send a text message3",
+      "webhookId": "03c8bcda-60ce-4b5e-864a-59146a1758c4",
+      "executeOnce": false,
+      "credentials": {
+        "telegramApi": {
+          "id": "XKzBPSNtD9H2y91r",
+          "name": "Telegram account"
+        }
+      }
     }
   ],
-  "pinData": {},
   "connections": {
     "Chat ID": {
       "main": [
         [
           {
-            "node": "Switch",
+            "node": "Send a text message3",
             "type": "main",
             "index": 0
           }
@@ -1975,19 +1996,22 @@
           }
         ]
       ]
+    },
+    "Send a text message3": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
     }
   },
-  "active": true,
-  "settings": {
-    "executionOrder": "v1",
-    "binaryMode": "separate"
-  },
-  "versionId": "681afeb1-cf64-4e0c-8dc0-9241b0061542",
+  "pinData": {},
   "meta": {
     "templateCredsSetupCompleted": true,
     "instanceId": "738a77feceb8db5a1e3067205bbfe710d79ee636b8e49a14f5c781fc99d42e24"
-  },
-  "nodeGroups": [],
-  "id": "uAwiQh9YUcxkp5fA",
-  "tags": []
+  }
 }
