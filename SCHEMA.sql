@@ -1,3 +1,5 @@
+SET GLOBAL event_scheduler = ON;
+
 CREATE DATABASE legalizaciones;
 USE DATABASE legalizaciones;
 USE legalizaciones;
@@ -36,3 +38,13 @@ create table plantillas (
 	plantilla LONGBLOB not null,
 	nombre VARCHAR(50) not null
 );
+
+
+CREATE EVENT delete_soportes_mensual
+ON SCHEDULE EVERY 1 MONTH
+STARTS '2026-12-01 00:00:00'
+DO
+BEGIN
+    DELETE FROM legalizaciones
+    WHERE created_at < DATE_SUB(NOW(), INTERVAL 40 DAY);
+END;
