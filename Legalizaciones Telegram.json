@@ -216,7 +216,7 @@
         },
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "=\n{\n  \"model\": \"nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free\",\n  \"messages\": [\n    {\n      \"role\": \"user\",\n      \"content\": [\n        {\n          \"type\": \"text\",\n          \"text\": \"Analiza la factura de la imagen y extrae la información solicitada. Además, clasifica el gasto utilizando el catálogo de cuentas contables proporcionado.\\n\\nDevuelve ÚNICAMENTE un objeto JSON válido. No escribas explicaciones, comentarios, Markdown ni texto adicional.\\n\\nLa estructura obligatoria es:\\n{\\\"date\\\":null,\\\"provider\\\":null,\\\"nit\\\":null,\\\"number\\\":null,\\\"concept\\\":null,\\\"currency\\\":null,\\\"total_value\\\":null,\\\"numero_cuenta\\\":null,\\\"plantilla\\\":null}\\n\\nCAMPOS DE LA FACTURA:\\n- date: fecha de la factura en formato YYYY-MM-DD.\\n- provider: nombre del proveedor o emisor.\\n- nit: número de identificación tributaria (NIT) del proveedor o emisor de la factura. Extrae únicamente el NIT correspondiente al emisor, no el del cliente, comprador o adquirente. Conserva los dígitos y el dígito de verificación si aparece separado por guion. Devuelve el valor como texto para conservar su formato original.\\n- number: número de factura o comprobante.\\n- concept: descripción breve del producto o servicio facturado.\\n- currency: código de moneda, por ejemplo COP, USD o GTQ.\\n- total_value: valor total de la factura como número, sin símbolo de moneda ni separadores de miles.\\n\\nCLASIFICACIÓN:\\n- numero_cuenta: código numérico de la cuenta contable que corresponda al gasto según el catálogo proporcionado.\\n- plantilla: debe ser EXCLUSIVAMENTE uno de estos valores: \\\"Relaciones Publicas\\\", \\\"Viaticos\\\" o \\\"Gestion Comercial\\\".\\n\\nCATÁLOGO DE CUENTAS:\\n416005000 - Educacion Prog.Software - Educación / software.\\n520518000 - Comisiones - Comisiones.\\n712010004 - Arrendamiento De Otros Espacio - Arrendamiento.\\n713595004 - Servidores - Herramientas digitales y plataformas para dictar clases de IA.\\n720506000 - Sueldos - Salarios y prestaciones de personal.\\n725515000 - Tiquetes Aereos - Gastos de viaje académicos.\\n730505003 - Estacion cafe clases IA - Alimentación para clases de IA.\\n740505001 - Serv.Externos Docencia - Servicios externos de docencia.\\n520506000 - Sueldos - Salarios y prestaciones.\\n523560002 - Medios y Herramientas Digitale - Herramientas digitales como MAX, KAI y APEX.\\n523560003 - Pautas Publicitarias - Publicidad y pauta en Meta, Instagram y Facebook.\\n523560005 - Eventos y Ferias - Eventos de posicionamiento.\\n525595000 - Otros gastos de viaje - Indriver, bus y transporte intermunicipal.\\n529595005 - Representación y Rela Públicas - Almuerzos y gastos de relacionamiento con clientes.\\n525505001 - Manutención Alimentación Equipo - Almuerzos, cenas o desayunos del equipo de AI Academy.\\n\\nREGLAS PARA LA PLANTILLA:\\n- Relaciones Publicas: gastos destinados a clientes o actividades de relacionamiento con clientes, como almuerzos, desayunos, cenas, souvenirs, obsequios y representación.\\n- Viaticos: gastos relacionados con desplazamientos y viajes, como tiquetes aéreos, transporte, hospedaje y otros gastos propios de viajes.\\n- Gestion Comercial: gastos internos del equipo y actividades comerciales que no correspondan a relaciones públicas ni a viáticos.\\n\\nREGLAS IMPORTANTES:\\n- No inventes información.\\n- Si no puedes determinar con seguridad un campo de la factura, utiliza null.\\n- Si el NIT no aparece o no puedes identificar con seguridad el NIT del emisor, utiliza null.\\n- No confundas el NIT del emisor con el NIT del cliente o adquirente.\\n- El campo debe llamarse exactamente \\\"nit\\\". No utilices nombres alternativos como \\\"identificacion_emisor\\\", \\\"identificacion_proveedor\\\" o similares.\\n- Si no puedes determinar con seguridad la cuenta contable, utiliza null.\\n- Si no puedes determinar con seguridad la plantilla, utiliza null.\\n- numero_cuenta debe contener únicamente el número de la cuenta, por ejemplo 529595005.\\n- plantilla debe contener exactamente uno de los tres valores permitidos.\\n- No agregues campos adicionales ni modifiques los nombres de las propiedades del JSON.\\n\\nEjemplo de salida:\\n{\\\"date\\\":\\\"2026-10-23\\\",\\\"provider\\\":\\\"Uber\\\",\\\"nit\\\":\\\"900123456-7\\\",\\\"number\\\":\\\"15896\\\",\\\"concept\\\":\\\"Viaje en Uber\\\",\\\"currency\\\":\\\"COP\\\",\\\"total_value\\\":15895,\\\"numero_cuenta\\\":\\\"525595000\\\",\\\"plantilla\\\":\\\"Viaticos\\\"}\"\n        },\n        {\n          \"type\": \"image_url\",\n          \"image_url\": {\n            \"url\": \"data:image/jpeg;base64,{{ $json.document.trim() }}\"\n          }\n        }\n      ]\n    }\n  ],\n  \"temperature\": 0\n}\n",
+        "jsonBody": "=\n{\n  \"model\": \"nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free\",\n  \"messages\": [\n    {\n      \"role\": \"user\",\n      \"content\": [\n        {\n          \"type\": \"text\",\n          \"text\": \"Analiza la factura de la imagen y extrae la información solicitada. Además, clasifica el gasto utilizando el catálogo de cuentas contables proporcionado.\\n\\nDevuelve ÚNICAMENTE un objeto JSON válido. No escribas explicaciones, comentarios, Markdown ni texto adicional.\\n\\nLa estructura obligatoria es:\\n{\\\"date\\\":null,\\\"provider\\\":null,\\\"nit\\\":null,\\\"number\\\":null,\\\"concept\\\":null,\\\"currency\\\":null,\\\"total_value\\\":null,\\\"numero_cuenta\\\":null,\\\"plantilla\\\":null}\\n\\nCAMPOS DE LA FACTURA:\\n- date: fecha de la factura en formato YYYY-MM-DD.\\n- provider: nombre del proveedor o emisor.\\n- nit: número de identificación tributaria (NIT) del proveedor o emisor de la factura. Extrae únicamente el NIT correspondiente al emisor, no el del cliente, comprador o adquirente. Conserva los dígitos y el dígito de verificación si aparece separado por guion. Devuelve el valor como texto para conservar su formato original.\\n- number: número de factura o comprobante.\\n- concept: descripción breve del producto o servicio facturado.\\n- currency: código de moneda, por ejemplo COP, USD, ETC.\\n- total_value: valor total de la factura como número, sin símbolo de moneda ni separadores de miles o decimales.\\n\\nCLASIFICACIÓN:\\n- numero_cuenta: código numérico de la cuenta contable que corresponda al gasto según el catálogo proporcionado.\\n- plantilla: debe ser EXCLUSIVAMENTE uno de estos valores: \\\"Relaciones Publicas\\\", \\\"Viaticos\\\" o \\\"Gestion Comercial\\\".\\n\\nCATÁLOGO DE CUENTAS:\\n416005000 - Educacion Prog.Software - Educación / software.\\n520518000 - Comisiones - Comisiones.\\n712010004 - Arrendamiento De Otros Espacio - Arrendamiento.\\n713595004 - Servidores - Herramientas digitales y plataformas para dictar clases de IA.\\n720506000 - Sueldos - Salarios y prestaciones de personal.\\n725515000 - Tiquetes Aereos - Gastos de viaje académicos.\\n730505003 - Estacion cafe clases IA - Alimentación para clases de IA.\\n740505001 - Serv.Externos Docencia - Servicios externos de docencia.\\n520506000 - Sueldos - Salarios y prestaciones.\\n523560002 - Medios y Herramientas Digitale - Herramientas digitales como MAX, KAI y APEX.\\n523560003 - Pautas Publicitarias - Publicidad y pauta en Meta, Instagram y Facebook.\\n523560005 - Eventos y Ferias - Eventos de posicionamiento.\\n525595000 - Otros gastos de viaje - Indriver, bus y transporte intermunicipal.\\n529595005 - Representación y Rela Públicas - Almuerzos y gastos de relacionamiento con clientes.\\n525505001 - Manutención Alimentación Equipo - Almuerzos, cenas o desayunos del equipo de AI Academy.\\n\\nREGLAS PARA LA PLANTILLA:\\n- Relaciones Publicas: gastos destinados a clientes o actividades de relacionamiento con clientes, como almuerzos, desayunos, cenas, souvenirs, obsequios y representación.\\n- Viaticos: gastos relacionados con desplazamientos y viajes, como tiquetes aéreos, transporte, hospedaje y otros gastos propios de viajes.\\n- Gestion Comercial: gastos internos del equipo y actividades comerciales que no correspondan a relaciones públicas ni a viáticos.\\n\\nREGLAS IMPORTANTES:\\n- No inventes información.\\n- Si no puedes determinar con seguridad un campo de la factura, utiliza null.\\n- Si el NIT no aparece o no puedes identificar con seguridad el NIT del emisor, utiliza null.\\n- No confundas el NIT del emisor con el NIT del cliente o adquirente.\\n- El campo debe llamarse exactamente \\\"nit\\\". No utilices nombres alternativos como \\\"identificacion_emisor\\\", \\\"identificacion_proveedor\\\" o similares.\\n- Si no puedes determinar con seguridad la cuenta contable, utiliza null.\\n- Si no puedes determinar con seguridad la plantilla, utiliza null.\\n- numero_cuenta debe contener únicamente el número de la cuenta, por ejemplo 529595005.\\n- plantilla debe contener exactamente uno de los tres valores permitidos.\\n- No agregues campos adicionales ni modifiques los nombres de las propiedades del JSON.\\n\\nEjemplo de salida:\\n{\\\"date\\\":\\\"2026-10-23\\\",\\\"provider\\\":\\\"Uber\\\",\\\"nit\\\":\\\"900123456-7\\\",\\\"number\\\":\\\"15896\\\",\\\"concept\\\":\\\"Viaje en Uber\\\",\\\"currency\\\":\\\"COP\\\",\\\"total_value\\\":15895,\\\"numero_cuenta\\\":\\\"525595000\\\",\\\"plantilla\\\":\\\"Viaticos\\\"}\"\n        },\n        {\n          \"type\": \"image_url\",\n          \"image_url\": {\n            \"url\": \"data:image/jpeg;base64,{{ $json.document.trim() }}\"\n          }\n        }\n      ]\n    }\n  ],\n  \"temperature\": 0\n}\n",
         "options": {}
       },
       "type": "n8n-nodes-base.httpRequest",
@@ -279,7 +279,7 @@
           "options": {
             "caseSensitive": true,
             "leftValue": "",
-            "typeValidation": "strict",
+            "typeValidation": "loose",
             "version": 4
           },
           "conditions": [
@@ -376,16 +376,16 @@
             {
               "id": "38487326-0f6a-48f4-8df5-ebf3c6c3017d",
               "leftValue": "={{ $json.nit }} ",
-              "rightValue": "",
+              "rightValue": "-",
               "operator": {
                 "type": "string",
-                "operation": "notExists",
-                "singleValue": true
+                "operation": "notContains"
               }
             }
           ],
           "combinator": "or"
         },
+        "looseTypeValidation": true,
         "options": {}
       },
       "type": "n8n-nodes-base.if",
@@ -492,7 +492,7 @@
     {
       "parameters": {
         "operation": "executeQuery",
-        "query": "INSERT INTO legalizaciones\n  (fecha, provider, numero, concepto, moneda, total_valor, plantilla, numero_cuenta, nit)\nVALUES (\n  '{{ $json.date }}',\n  '{{ String($json.provider).replace(/'/g, \"''\") }}',\n  '{{ String($json.number).replace(/'/g, \"''\") }}',\n  '{{ String($json.concept).replace(/'/g, \"''\") }}',\n  '{{ $json.currency }}',\n  {{ Number($json.total_value) }},\n  '{{ String($json.plantilla).replace(/'/g, \"''\") }}',\n  '{{ String($json.numero_cuenta).replace(/'/g, \"''\") }}',\n  '{{ String($json.nit).replace(/'/g, \"''\") }}'\n);",
+        "query": "INSERT INTO legalizaciones\n  (fecha, provider, numero, concepto, moneda, total_valor, plantilla, numero_cuenta, nit)\nVALUES (\n  '{{ $json.date }}',\n  '{{ String($json.provider).replace(/'/g, \"''\") }}',\n  '{{ String($json.number).replace(/'/g, \"''\") }}',\n  '{{ String($json.concept).replace(/'/g, \"''\") }}',\n  '{{ $json.currency }}',\n  {{ $json.total_value }},\n  '{{ String($json.plantilla).replace(/'/g, \"''\") }}',\n  '{{ String($json.numero_cuenta).replace(/'/g, \"''\") }}',\n  '{{ String($json.nit).replace(/'/g, \"''\") }}'\n);",
         "options": {}
       },
       "type": "n8n-nodes-base.mySql",
@@ -1547,9 +1547,9 @@
     "Recibir mensaje": [
       {
         "json": {
-          "update_id": 482738217,
+          "update_id": 482738222,
           "message": {
-            "message_id": 305,
+            "message_id": 342,
             "from": {
               "id": 8725657773,
               "is_bot": false,
@@ -1565,12 +1565,12 @@
               "username": "SantiagoRuedaGarcia",
               "type": "private"
             },
-            "date": 1795021232,
+            "date": 1795182045,
             "document": {
               "file_name": "CamScanner 28-10-26 07.17.pdf",
               "mime_type": "application/pdf",
-              "file_id": "BQACAgEAAxkBAAIBMWr92bDkagRKq9vBs2bPTiWlqcA_AALmBwACjJ7wR39ro3VyiMk-PQQ",
-              "file_unique_id": "AgAD5gcAAoye8Ec",
+              "file_id": "BQACAgEAAxkBAAIBVmsAAU3dRWWKdHvuF9ZO3fJbgHo2hgACAQoAAo02AAFEuur93F-AWeI9BA",
+              "file_unique_id": "AgADAQoAAo02AAFE",
               "file_size": 2738035
             }
           }
@@ -2207,7 +2207,7 @@
     "executionOrder": "v1",
     "binaryMode": "separate"
   },
-  "versionId": "9dc7c876-9948-4c88-a16d-2e2a6b3d8c6d",
+  "versionId": "edbc128b-3921-4624-b0a4-bf735d77013a",
   "meta": {
     "templateCredsSetupCompleted": true,
     "instanceId": "738a77feceb8db5a1e3067205bbfe710d79ee636b8e49a14f5c781fc99d42e24"
