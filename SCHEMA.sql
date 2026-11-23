@@ -36,5 +36,3 @@ create table plantillas (
 	plantilla LONGBLOB not null,
 	nombre VARCHAR(50) not null
 );
-
-
