@@ -18,10 +18,10 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.5,
       "position": [
-        -2080,
-        496
+        224,
+        1232
       ],
-      "id": "fc3b4aa2-71b7-4f69-bfe4-c33108e902d1",
+      "id": "36e67b44-0da3-4f9b-b43f-826e7cd85521",
       "name": "Chat ID"
     },
     {
@@ -34,15 +34,15 @@
       "type": "n8n-nodes-base.telegramTrigger",
       "typeVersion": 1.5,
       "position": [
-        -2304,
-        496
+        0,
+        1232
       ],
-      "id": "2fe3caf8-2b7a-47c2-bc80-41d43e596c05",
+      "id": "2fe9feb1-a894-404b-aeff-8a46a0da9bc0",
       "name": "Recibir mensaje",
       "webhookId": "c240d6ec-3170-44a0-859d-b60379e3ccb2",
       "credentials": {
         "telegramApi": {
-          "id": "XKzBPSNtD9H2y91r",
+          "id": "BZOWXMcdnUjvJ3bQ",
           "name": "Telegram account"
         }
       }
@@ -127,10 +127,10 @@
       "type": "n8n-nodes-base.switch",
       "typeVersion": 3.5,
       "position": [
-        -1632,
-        480
+        448,
+        1216
       ],
-      "id": "4bf7716d-4f9f-43c2-acab-c75b388b1376",
+      "id": "4326f4bb-3197-4b05-be86-262275d143a7",
       "name": "Switch"
     },
     {
@@ -142,10 +142,10 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.5,
       "position": [
-        -1408,
-        16
+        672,
+        848
       ],
-      "id": "0fbc46ba-1f3d-4a61-875c-c6f2fdee534b",
+      "id": "65c7bc4e-dd3d-401e-aeba-b4b5a7ce2340",
       "name": "Edit Fields"
     },
     {
@@ -157,10 +157,10 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.5,
       "position": [
-        -1408,
-        304
+        672,
+        1040
       ],
-      "id": "3e0011cd-b43b-4b62-8e84-7a8facac6c5b",
+      "id": "5ad07380-305b-4afc-8b84-0a7e5d0f489e",
       "name": "Edit Fields1"
     },
     {
@@ -168,30 +168,30 @@
       "type": "n8n-nodes-base.merge",
       "typeVersion": 3.2,
       "position": [
-        -1184,
-        128
+        896,
+        1008
       ],
-      "id": "9b5a7c74-3139-4050-b5ae-47baebabd84f",
+      "id": "6c2cb28f-e349-4c6b-ac28-d1fca5a12050",
       "name": "Merge"
     },
     {
       "parameters": {
         "resource": "file",
-        "fileId": "={{ $json.file_id }}",
+        "fileId": "={{ $('Merge').item.json.file_id }}",
         "additionalFields": {}
       },
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
       "position": [
-        -960,
-        128
+        1344,
+        1008
       ],
-      "id": "e3d127e2-e415-4b8f-952a-bf825ed19603",
+      "id": "c557b426-f36d-4060-b084-cddb12e97a33",
       "name": "Get a file",
       "webhookId": "27acd9c4-eb42-48f1-ae7e-bf467af72d91",
       "credentials": {
         "telegramApi": {
-          "id": "XKzBPSNtD9H2y91r",
+          "id": "BZOWXMcdnUjvJ3bQ",
           "name": "Telegram account"
         }
       },
@@ -216,16 +216,16 @@
         },
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "=\n{\n  \"model\": \"nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free\",\n  \"messages\": [\n    {\n      \"role\": \"user\",\n      \"content\": [\n        {\n          \"type\": \"text\",\n          \"text\": \"Analiza la factura de la imagen y extrae la información solicitada. Además, clasifica el gasto utilizando el catálogo de cuentas contables proporcionado.\\n\\nDevuelve ÚNICAMENTE un objeto JSON válido. No escribas explicaciones, comentarios, Markdown ni texto adicional.\\n\\nLa estructura obligatoria es:\\n{\\\"date\\\":null,\\\"provider\\\":null,\\\"nit\\\":null,\\\"number\\\":null,\\\"concept\\\":null,\\\"currency\\\":null,\\\"total_value\\\":null,\\\"numero_cuenta\\\":null,\\\"plantilla\\\":null}\\n\\nCAMPOS DE LA FACTURA:\\n- date: fecha de la factura en formato YYYY-MM-DD.\\n- provider: nombre del proveedor o emisor.\\n- nit: número de identificación tributaria (NIT) del proveedor o emisor de la factura. Extrae únicamente el NIT correspondiente al emisor, no el del cliente, comprador o adquirente. Conserva los dígitos y el dígito de verificación si aparece separado por guion. Devuelve el valor como texto para conservar su formato original.\\n- number: número de factura o comprobante.\\n- concept: descripción breve del producto o servicio facturado.\\n- currency: código de moneda, por ejemplo COP, USD, ETC.\\n- total_value: valor total de la factura como número, sin símbolo de moneda ni separadores de miles o decimales.\\n\\nCLASIFICACIÓN:\\n- numero_cuenta: código numérico de la cuenta contable que corresponda al gasto según el catálogo proporcionado.\\n- plantilla: debe ser EXCLUSIVAMENTE uno de estos valores: \\\"Relaciones Publicas\\\", \\\"Viaticos\\\" o \\\"Gestion Comercial\\\".\\n\\nCATÁLOGO DE CUENTAS:\\n416005000 - Educacion Prog.Software - Educación / software.\\n520518000 - Comisiones - Comisiones.\\n712010004 - Arrendamiento De Otros Espacio - Arrendamiento.\\n713595004 - Servidores - Herramientas digitales y plataformas para dictar clases de IA.\\n720506000 - Sueldos - Salarios y prestaciones de personal.\\n725515000 - Tiquetes Aereos - Gastos de viaje académicos.\\n730505003 - Estacion cafe clases IA - Alimentación para clases de IA.\\n740505001 - Serv.Externos Docencia - Servicios externos de docencia.\\n520506000 - Sueldos - Salarios y prestaciones.\\n523560002 - Medios y Herramientas Digitale - Herramientas digitales como MAX, KAI y APEX.\\n523560003 - Pautas Publicitarias - Publicidad y pauta en Meta, Instagram y Facebook.\\n523560005 - Eventos y Ferias - Eventos de posicionamiento.\\n525595000 - Otros gastos de viaje - Indriver, bus y transporte intermunicipal.\\n529595005 - Representación y Rela Públicas - Almuerzos y gastos de relacionamiento con clientes.\\n525505001 - Manutención Alimentación Equipo - Almuerzos, cenas o desayunos del equipo de AI Academy.\\n\\nREGLAS PARA LA PLANTILLA:\\n- Relaciones Publicas: gastos destinados a clientes o actividades de relacionamiento con clientes, como almuerzos, desayunos, cenas, souvenirs, obsequios y representación.\\n- Viaticos: gastos relacionados con desplazamientos y viajes, como tiquetes aéreos, transporte, hospedaje y otros gastos propios de viajes.\\n- Gestion Comercial: gastos internos del equipo y actividades comerciales que no correspondan a relaciones públicas ni a viáticos.\\n\\nREGLAS IMPORTANTES:\\n- No inventes información.\\n- Si no puedes determinar con seguridad un campo de la factura, utiliza null.\\n- Si el NIT no aparece o no puedes identificar con seguridad el NIT del emisor, utiliza null.\\n- No confundas el NIT del emisor con el NIT del cliente o adquirente.\\n- El campo debe llamarse exactamente \\\"nit\\\". No utilices nombres alternativos como \\\"identificacion_emisor\\\", \\\"identificacion_proveedor\\\" o similares.\\n- Si no puedes determinar con seguridad la cuenta contable, utiliza null.\\n- Si no puedes determinar con seguridad la plantilla, utiliza null.\\n- numero_cuenta debe contener únicamente el número de la cuenta, por ejemplo 529595005.\\n- plantilla debe contener exactamente uno de los tres valores permitidos.\\n- No agregues campos adicionales ni modifiques los nombres de las propiedades del JSON.\\n\\nEjemplo de salida:\\n{\\\"date\\\":\\\"2026-10-23\\\",\\\"provider\\\":\\\"Uber\\\",\\\"nit\\\":\\\"900123456-7\\\",\\\"number\\\":\\\"15896\\\",\\\"concept\\\":\\\"Viaje en Uber\\\",\\\"currency\\\":\\\"COP\\\",\\\"total_value\\\":15895,\\\"numero_cuenta\\\":\\\"525595000\\\",\\\"plantilla\\\":\\\"Viaticos\\\"}\"\n        },\n        {\n          \"type\": \"image_url\",\n          \"image_url\": {\n            \"url\": \"data:image/jpeg;base64,{{ $json.document.trim() }}\"\n          }\n        }\n      ]\n    }\n  ],\n  \"temperature\": 0\n}\n",
+        "jsonBody": "=\n{\n  \"model\": \"nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free\",\n  \"messages\": [\n    {\n      \"role\": \"user\",\n      \"content\": [\n        {\n          \"type\": \"text\",\n          \"text\": \"Analiza la factura de la imagen y extrae la información solicitada. Además, clasifica el gasto utilizando el catálogo de cuentas contables proporcionado.\\n\\nDevuelve ÚNICAMENTE un objeto JSON válido. No escribas explicaciones, comentarios, Markdown ni texto adicional.\\n\\nLa estructura obligatoria es:\\n{\\\"date\\\":null,\\\"provider\\\":null,\\\"nit\\\":null,\\\"number\\\":null,\\\"concept\\\":null,\\\"currency\\\":null,\\\"total_value\\\":null,\\\"numero_cuenta\\\":null,\\\"plantilla\\\":null}\\n\\nCAMPOS DE LA FACTURA:\\n- date: fecha de la factura en formato YYYY-MM-DD.\\n- provider: nombre del proveedor o emisor. Si no puedes identificar el NIT del emisor, debes colocar obligatoriamente \\\"ALEXANDRA MARCELA VILLAMIZAR JAIMES\\\" como provider, independientemente del nombre que aparezca en la factura.\\n- nit: número de identificación tributaria (NIT) del proveedor o emisor de la factura. Extrae únicamente el NIT correspondiente al emisor, no el del cliente, comprador o adquirente. Conserva los dígitos y el dígito de verificación si aparece separado por guion. Devuelve el valor como texto para conservar su formato original. Si no aparece o no puedes identificarlo con seguridad, devuelve exactamente \\\"-\\\".\\n- number: número de factura o comprobante.\\n- concept: descripción breve del producto o servicio facturado.\\n- currency: código de moneda, por ejemplo COP, USD o ETC.\\n- total_value: valor total de la factura como número, sin símbolo de moneda ni separadores de miles o decimales.\\n\\nCLASIFICACIÓN:\\n- numero_cuenta: código numérico de la cuenta contable que corresponda al gasto según el catálogo proporcionado.\\n- plantilla: debe ser EXCLUSIVAMENTE uno de estos valores: \\\"Relaciones Publicas\\\", \\\"Viaticos\\\" o \\\"Gestion Comercial\\\".\\n\\nCATÁLOGO DE CUENTAS:\\n416005000 - Educacion Prog.Software - Educación / software.\\n520518000 - Comisiones - Comisiones.\\n712010004 - Arrendamiento De Otros Espacio - Arrendamiento.\\n713595004 - Servidores - Herramientas digitales y plataformas para dictar clases de IA.\\n720506000 - Sueldos - Salarios y prestaciones de personal.\\n725515000 - Tiquetes Aereos - Gastos de viaje académicos.\\n730505003 - Estacion cafe clases IA - Alimentación para clases de IA.\\n740505001 - Serv.Externos Docencia - Servicios externos de docencia.\\n520506000 - Sueldos - Salarios y prestaciones.\\n523560002 - Medios y Herramientas Digitale - Herramientas digitales como MAX, KAI y APEX.\\n523560003 - Pautas Publicitarias - Publicidad y pauta en Meta, Instagram y Facebook.\\n523560005 - Eventos y Ferias - Eventos de posicionamiento.\\n525595000 - Otros gastos de viaje - Indriver, bus y transporte intermunicipal.\\n529595005 - Representación y Rela Públicas - Almuerzos y gastos de relacionamiento con clientes.\\n525505001 - Manutención Alimentación Equipo - Almuerzos, cenas o desayunos del equipo de AI Academy.\\n\\nREGLAS PARA LA PLANTILLA:\\n- Relaciones Publicas: gastos destinados a clientes o actividades de relacionamiento con clientes, como almuerzos, desayunos, cenas, souvenirs, obsequios y representación.\\n- Viaticos: gastos relacionados con desplazamientos y viajes, como tiquetes aéreos, transporte, hospedaje y otros gastos propios de viajes.\\n- Gestion Comercial: gastos internos del equipo y actividades comerciales que no correspondan a relaciones públicas ni a viáticos.\\n\\nREGLAS IMPORTANTES:\\n- No inventes información.\\n- Si no puedes determinar con seguridad un campo, utiliza null, excepto para nit y provider, que tienen reglas especiales.\\n- Si no puedes identificar con seguridad el NIT del emisor, utiliza exactamente \\\"-\\\" en nit y \\\"ALEXANDRA MARCELA VILLAMIZAR JAIMES\\\" en provider.\\n- Cuando el NIT sea identificado correctamente, utiliza el nombre real del proveedor en provider.\\n- No confundas el NIT del emisor con el NIT del cliente o adquirente.\\n- El campo debe llamarse exactamente \\\"nit\\\". No utilices nombres alternativos como \\\"identificacion_emisor\\\", \\\"identificacion_proveedor\\\" o similares.\\n- Nunca coloques el nombre de una plantilla en nit.\\n- Si no puedes determinar con seguridad la cuenta contable, utiliza null.\\n- Si no puedes determinar con seguridad la plantilla, utiliza null.\\n- numero_cuenta debe contener únicamente el número de la cuenta, por ejemplo 529595005.\\n- plantilla debe contener exactamente uno de los tres valores permitidos.\\n- No agregues campos adicionales ni modifiques los nombres de las propiedades del JSON.\\n\\nEjemplo de salida cuando se encuentra el NIT:\\n{\\\"date\\\":\\\"2026-10-23\\\",\\\"provider\\\":\\\"Uber\\\",\\\"nit\\\":\\\"900123456-7\\\",\\\"number\\\":\\\"15896\\\",\\\"concept\\\":\\\"Viaje en Uber\\\",\\\"currency\\\":\\\"COP\\\",\\\"total_value\\\":15895,\\\"numero_cuenta\\\":\\\"525595000\\\",\\\"plantilla\\\":\\\"Viaticos\\\"}\\n\\nEjemplo de salida cuando NO se encuentra el NIT:\\n{\\\"date\\\":\\\"2026-10-23\\\",\\\"provider\\\":\\\"ALEXANDRA MARCELA VILLAMIZAR JAIMES\\\",\\\"nit\\\":\\\"-\\\",\\\"number\\\":\\\"15896\\\",\\\"concept\\\":\\\"Viaje en Uber\\\",\\\"currency\\\":\\\"COP\\\",\\\"total_value\\\":15895,\\\"numero_cuenta\\\":\\\"525595000\\\",\\\"plantilla\\\":\\\"Viaticos\\\"}\"\n        },\n        {\n          \"type\": \"image_url\",\n          \"image_url\": {\n            \"url\": \"data:image/jpeg;base64,{{ $('Extract from File').item.json.document.trim() }}\"\n          }\n        }\n      ]\n    }\n  ],\n  \"temperature\": 0\n}\n",
         "options": {}
       },
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.5,
       "position": [
-        -288,
-        112
+        2272,
+        592
       ],
-      "id": "7c0d8e65-d30b-40ea-bcb2-5acea77afcc1",
+      "id": "32e9dca3-b337-43c6-a1ad-e033509f4d40",
       "name": "HTTP Request",
       "retryOnFail": true,
       "waitBetweenTries": 5000,
@@ -241,10 +241,10 @@
       "type": "n8n-nodes-base.extractFromFile",
       "typeVersion": 1.2,
       "position": [
-        -512,
-        112
+        1792,
+        848
       ],
-      "id": "258afeab-2d38-4065-97d0-f568beee1eb3",
+      "id": "1250a59a-a085-4b69-99eb-6a3b2b594713",
       "name": "Extract from File"
     },
     {
@@ -260,15 +260,15 @@
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
       "position": [
-        2176,
-        32
+        4480,
+        384
       ],
-      "id": "9ab18520-ecf0-47e3-9ed4-e9b365583ead",
+      "id": "361dc177-0dcb-4f6d-aee8-7162bb812da4",
       "name": "Send a photo message",
       "webhookId": "55c393a3-fd8e-495e-9036-0a8cbeda40f9",
       "credentials": {
         "telegramApi": {
-          "id": "XKzBPSNtD9H2y91r",
+          "id": "BZOWXMcdnUjvJ3bQ",
           "name": "Telegram account"
         }
       }
@@ -391,10 +391,10 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.4,
       "position": [
-        832,
-        -160
+        2912,
+        192
       ],
-      "id": "b0a6bee7-77ce-40bf-9eea-04f42054d1d1",
+      "id": "39cfa174-6295-473e-b602-85ccd845cf96",
       "name": "If"
     },
     {
@@ -404,21 +404,21 @@
         "message": "=He analizado la imagen, sin embargo, me he encontrado con unos campos que no he podido definir, responde el formulario con los datos faltantes\n",
         "responseType": "customForm",
         "defineForm": "json",
-        "jsonOutput": "={{ $json.camposFormulario }}",
+        "jsonOutput": "={{ $('Code in JavaScript1').item.json.camposFormulario }}",
         "options": {}
       },
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
       "position": [
-        1504,
-        -256
+        3808,
+        96
       ],
-      "id": "4812f174-5cb5-4e94-88fb-66b99744fbce",
+      "id": "9b6c0bfc-be1d-40ae-9985-c4cf98c79d84",
       "name": "Send message and wait for response",
       "webhookId": "97e437e2-dab8-4e8a-a9c2-90d8c368c98d",
       "credentials": {
         "telegramApi": {
-          "id": "XKzBPSNtD9H2y91r",
+          "id": "BZOWXMcdnUjvJ3bQ",
           "name": "Telegram account"
         }
       }
@@ -430,10 +430,10 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        1056,
-        -256
+        3136,
+        96
       ],
-      "id": "8140a8d7-217a-40bb-86d7-98b116986302",
+      "id": "279843c8-cfd9-40ae-9187-e84ff9672366",
       "name": "Code in JavaScript",
       "alwaysOutputData": true
     },
@@ -444,10 +444,10 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        1280,
-        -256
+        3360,
+        96
       ],
-      "id": "44063b38-66c9-4844-8266-120b87918c91",
+      "id": "8fadcd65-6f45-4195-ad4c-a1c207a193e9",
       "name": "Code in JavaScript1"
     },
     {
@@ -457,10 +457,10 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        1728,
-        -256
+        4032,
+        96
       ],
-      "id": "c1767b16-827d-43e0-aa5e-34256f9286a9",
+      "id": "b9ae3173-620d-41ea-ba4c-4b9d4cc22fa1",
       "name": "Code in JavaScript2"
     },
     {
@@ -476,15 +476,15 @@
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
       "position": [
-        2176,
-        -352
+        4480,
+        0
       ],
-      "id": "ff4a3d5f-6a77-46a3-b4a0-1a3713a85d21",
+      "id": "a01c2712-44a3-4c95-bbb9-c7b9dc405477",
       "name": "Send a photo message1",
       "webhookId": "55c393a3-fd8e-495e-9036-0a8cbeda40f9",
       "credentials": {
         "telegramApi": {
-          "id": "XKzBPSNtD9H2y91r",
+          "id": "BZOWXMcdnUjvJ3bQ",
           "name": "Telegram account"
         }
       }
@@ -498,15 +498,15 @@
       "type": "n8n-nodes-base.mySql",
       "typeVersion": 2.5,
       "position": [
-        3072,
-        -160
+        5376,
+        192
       ],
-      "id": "0cc8b266-f643-45c5-9274-299ac3c5acce",
+      "id": "b6f2b48c-0ee5-428f-8955-5b05dac638d0",
       "name": "Execute a SQL query",
       "alwaysOutputData": true,
       "credentials": {
         "mySql": {
-          "id": "neu6b6HSr22g4BmJ",
+          "id": "xpnvVdniJpX5WQRt",
           "name": "MySQL account"
         }
       },
@@ -517,10 +517,10 @@
       "type": "n8n-nodes-base.merge",
       "typeVersion": 3.2,
       "position": [
-        2624,
-        -160
+        4928,
+        192
       ],
-      "id": "d8cac553-6b0c-4e83-860e-90ac5b002f27",
+      "id": "a5a9cf11-0649-4096-b8a2-128c41fd9fc8",
       "name": "Merge1"
     },
     {
@@ -532,14 +532,14 @@
       "type": "n8n-nodes-base.mySql",
       "typeVersion": 2.5,
       "position": [
-        3536,
-        16
+        5600,
+        656
       ],
-      "id": "d9ba8b49-3bad-4657-be8c-b973fda441cc",
+      "id": "8e5b1a7a-a074-4a5a-8714-06e7b9726571",
       "name": "Execute a SQL query1",
       "credentials": {
         "mySql": {
-          "id": "neu6b6HSr22g4BmJ",
+          "id": "xpnvVdniJpX5WQRt",
           "name": "MySQL account"
         }
       }
@@ -609,10 +609,10 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.5,
       "position": [
-        2400,
-        32
+        4704,
+        384
       ],
-      "id": "35d4df96-1838-4371-9151-a1a50da14197",
+      "id": "fd31bc08-c5d6-4734-b8d6-ae71fdf6b1a9",
       "name": "Edit Fields3"
     },
     {
@@ -680,10 +680,10 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.5,
       "position": [
-        2400,
-        -256
+        4704,
+        96
       ],
-      "id": "f281cbd9-ab21-49cf-aeb5-0bf0c311e0f8",
+      "id": "404a97f8-aa98-4f81-a8e2-7bc32b7cb0bd",
       "name": "Edit Fields4"
     },
     {
@@ -751,10 +751,10 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.5,
       "position": [
-        2848,
-        -160
+        5152,
+        192
       ],
-      "id": "51ce5047-3320-419f-becc-dcddd530145e",
+      "id": "24ef820b-ecc5-46f3-83e8-122290b74b9e",
       "name": "Edit Fields5"
     },
     {
@@ -790,15 +790,15 @@
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
       "position": [
-        -1408,
-        784
+        672,
+        1520
       ],
-      "id": "d144e922-3847-4326-851f-c0bacede47d3",
+      "id": "a28f580c-c7ad-447a-a2c0-840cf31f50bb",
       "name": "Send message and wait for response1",
       "webhookId": "8050d468-aa61-430c-8fe1-6e3901536ee3",
       "credentials": {
         "telegramApi": {
-          "id": "XKzBPSNtD9H2y91r",
+          "id": "BZOWXMcdnUjvJ3bQ",
           "name": "Telegram account"
         }
       }
@@ -880,10 +880,10 @@
       "type": "n8n-nodes-base.switch",
       "typeVersion": 3.5,
       "position": [
-        -1184,
-        768
+        896,
+        1504
       ],
-      "id": "4c69e929-d934-4376-a537-ec11c1a707ef",
+      "id": "5e5f97bc-dcec-49e0-9b01-9b4a685320e1",
       "name": "Switch1"
     },
     {
@@ -934,10 +934,10 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.4,
       "position": [
-        1952,
-        -256
+        4256,
+        96
       ],
-      "id": "075069ef-d9ec-42fe-bbab-16412e8b9f75",
+      "id": "db6323ea-8eec-4d89-af6c-5ca6b1bd04ea",
       "name": "If1"
     },
     {
@@ -953,15 +953,15 @@
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
       "position": [
-        2176,
-        -160
+        4480,
+        192
       ],
-      "id": "1ad44f2d-d97e-4bc5-9653-79e8db9e375f",
+      "id": "bd6ec7eb-02d4-45f7-9faa-1eb2ade074c6",
       "name": "Send a document",
       "webhookId": "55c393a3-fd8e-495e-9036-0a8cbeda40f9",
       "credentials": {
         "telegramApi": {
-          "id": "XKzBPSNtD9H2y91r",
+          "id": "BZOWXMcdnUjvJ3bQ",
           "name": "Telegram account"
         }
       }
@@ -975,14 +975,14 @@
       "type": "n8n-nodes-base.mySql",
       "typeVersion": 2.5,
       "position": [
-        -960,
-        496
+        1120,
+        1232
       ],
-      "id": "378ccfcb-6b49-4e2c-95e1-addc7169c797",
+      "id": "270c9b26-240e-4e90-8542-2bd46091e2a8",
       "name": "Execute a SQL query2",
       "credentials": {
         "mySql": {
-          "id": "neu6b6HSr22g4BmJ",
+          "id": "xpnvVdniJpX5WQRt",
           "name": "MySQL account"
         }
       }
@@ -994,10 +994,10 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        -736,
-        496
+        1344,
+        1232
       ],
-      "id": "5b24fa40-a389-47e3-987c-484dfeec4cb3",
+      "id": "37131948-3d4c-4406-b112-cdd7330ba3bb",
       "name": "Code in JavaScript3"
     },
     {
@@ -1011,15 +1011,15 @@
       "type": "n8n-nodes-base.mySql",
       "typeVersion": 2.5,
       "position": [
-        -512,
-        496
+        1568,
+        1232
       ],
-      "id": "f8bcf033-29ee-4363-bf27-3a05165e7026",
+      "id": "396deae5-45ff-49c2-a0f7-2e84b53511ce",
       "name": "Execute a SQL query3",
       "alwaysOutputData": false,
       "credentials": {
         "mySql": {
-          "id": "neu6b6HSr22g4BmJ",
+          "id": "xpnvVdniJpX5WQRt",
           "name": "MySQL account"
         }
       }
@@ -1033,14 +1033,14 @@
       "type": "n8n-nodes-base.mySql",
       "typeVersion": 2.5,
       "position": [
-        -960,
-        688
+        1120,
+        1424
       ],
-      "id": "32d85442-fd07-4079-aae8-b30b7c82e6ee",
+      "id": "15d27ee0-0ae3-4ea5-a1c1-d468fb5de97d",
       "name": "Execute a SQL query4",
       "credentials": {
         "mySql": {
-          "id": "neu6b6HSr22g4BmJ",
+          "id": "xpnvVdniJpX5WQRt",
           "name": "MySQL account"
         }
       }
@@ -1052,10 +1052,10 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        -736,
-        688
+        1344,
+        1424
       ],
-      "id": "aa1bad09-c771-4ea7-aaf3-64fec326e184",
+      "id": "7e6643f9-30f0-4a24-9b14-89aff465cf90",
       "name": "Code in JavaScript4"
     },
     {
@@ -1069,14 +1069,14 @@
       "type": "n8n-nodes-base.mySql",
       "typeVersion": 2.5,
       "position": [
-        -512,
-        688
+        1568,
+        1424
       ],
-      "id": "5581a7ba-e197-41fa-8998-b7649da7edc2",
+      "id": "e7facaed-6e6b-4557-8978-57a5dd066a53",
       "name": "Execute a SQL query5",
       "credentials": {
         "mySql": {
-          "id": "neu6b6HSr22g4BmJ",
+          "id": "xpnvVdniJpX5WQRt",
           "name": "MySQL account"
         }
       }
@@ -1090,14 +1090,14 @@
       "type": "n8n-nodes-base.mySql",
       "typeVersion": 2.5,
       "position": [
-        -960,
-        880
+        1120,
+        1616
       ],
-      "id": "8377582b-cdf9-4f09-bdf4-76a4d3022615",
+      "id": "c2e3203b-9f8b-4202-986d-e3d605bfdf7f",
       "name": "Execute a SQL query6",
       "credentials": {
         "mySql": {
-          "id": "neu6b6HSr22g4BmJ",
+          "id": "xpnvVdniJpX5WQRt",
           "name": "MySQL account"
         }
       }
@@ -1109,34 +1109,11 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        -736,
-        880
+        1344,
+        1616
       ],
-      "id": "9352f925-e997-435c-9feb-6eb44724d4fd",
+      "id": "1523047a-d8d1-4f7a-9e4e-0036b9f021dd",
       "name": "Code in JavaScript5"
-    },
-    {
-      "parameters": {
-        "operation": "executeQuery",
-        "query": "SELECT * from legalizaciones\nwhere plantilla = 'Viaticos'",
-        "options": {
-          "detailedOutput": true
-        }
-      },
-      "type": "n8n-nodes-base.mySql",
-      "typeVersion": 2.5,
-      "position": [
-        -512,
-        880
-      ],
-      "id": "0038ee28-53c3-497e-9069-52ba63e99c07",
-      "name": "Execute a SQL query7",
-      "credentials": {
-        "mySql": {
-          "id": "neu6b6HSr22g4BmJ",
-          "name": "MySQL account"
-        }
-      }
     },
     {
       "parameters": {
@@ -1147,15 +1124,15 @@
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
       "position": [
-        832,
-        16
+        2960,
+        656
       ],
-      "id": "df981073-ae36-4482-a228-67c69aa0ce02",
+      "id": "a4da33f8-63af-4070-a481-2ac6a6d79588",
       "name": "Send a text message",
       "webhookId": "4a153956-bb46-4923-8180-28ead6887140",
       "credentials": {
         "telegramApi": {
-          "id": "XKzBPSNtD9H2y91r",
+          "id": "BZOWXMcdnUjvJ3bQ",
           "name": "Telegram account"
         }
       }
@@ -1189,10 +1166,10 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.4,
       "position": [
-        384,
-        688
+        2592,
+        1424
       ],
-      "id": "5452c133-bbb7-4b07-bd3d-f234ace7db4f",
+      "id": "864c01fa-2087-4110-b9a9-79b7ffde6b5c",
       "name": "If3"
     },
     {
@@ -1223,35 +1200,12 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.5,
       "position": [
-        608,
-        512
+        2848,
+        1312
       ],
-      "id": "05979b66-39d7-4148-8bad-b4ece2266b96",
+      "id": "4bb5ed6f-30e9-4b75-bc06-f986ceb5ed80",
       "name": "HTTP Request2",
       "alwaysOutputData": true
-    },
-    {
-      "parameters": {
-        "operation": "sendDocument",
-        "chatId": "={{ $('Chat ID').item.json['Chat ID'] }}",
-        "binaryData": true,
-        "additionalFields": {}
-      },
-      "type": "n8n-nodes-base.telegram",
-      "typeVersion": 1.2,
-      "position": [
-        832,
-        512
-      ],
-      "id": "40adea53-19b9-41fb-bd5a-55115c7ce80f",
-      "name": "Send a document1",
-      "webhookId": "bee4851c-e4b3-43a2-b083-dbb267f8b39c",
-      "credentials": {
-        "telegramApi": {
-          "id": "XKzBPSNtD9H2y91r",
-          "name": "Telegram account"
-        }
-      }
     },
     {
       "parameters": {
@@ -1262,15 +1216,15 @@
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
       "position": [
-        608,
-        880
+        2848,
+        1504
       ],
-      "id": "45cc3332-b4bc-45c8-9895-b3c10931bbe0",
+      "id": "cca1a1d7-0ed5-48fb-aa7a-5e9b4747c58b",
       "name": "Send a text message1",
       "webhookId": "56c0ddff-451b-4940-b3f0-c920b298b743",
       "credentials": {
         "telegramApi": {
-          "id": "XKzBPSNtD9H2y91r",
+          "id": "BZOWXMcdnUjvJ3bQ",
           "name": "Telegram account"
         }
       }
@@ -1302,10 +1256,10 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.4,
       "position": [
-        624,
-        -96
+        2688,
+        288
       ],
-      "id": "e3174c8e-54d1-4bda-af1f-72d6845315c2",
+      "id": "ff611286-084e-4f5e-954d-05ef7c97ac64",
       "name": "If2"
     },
     {
@@ -1316,14 +1270,14 @@
       "type": "@cloudconvert/n8n-nodes-cloudconvert.cloudConvert",
       "typeVersion": 1.1,
       "position": [
-        -736,
-        112
+        1568,
+        848
       ],
-      "id": "50677943-de37-461f-ac62-f88193158f45",
+      "id": "2718b45b-e479-45ad-8c7b-c244a03d9945",
       "name": "Convert a file",
       "credentials": {
         "cloudConvertApi": {
-          "id": "PvyuhDirbNm6Q7zm",
+          "id": "nB1bqId0mD3vfUiK",
           "name": "CloudConvert account"
         }
       }
@@ -1335,10 +1289,10 @@
       "type": "n8n-nodes-base.splitInBatches",
       "typeVersion": 3,
       "position": [
-        160,
-        16
+        2080,
+        608
       ],
-      "id": "392eb0fb-2810-4522-91ef-fd9eb112d349",
+      "id": "20f74ea0-23bf-43d6-9db2-e750293b3071",
       "name": "Loop Over Items"
     },
     {
@@ -1350,10 +1304,10 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.5,
       "position": [
-        384,
-        -80
+        2464,
+        384
       ],
-      "id": "7a3b19b2-901a-4317-99fb-199db321d56b",
+      "id": "491db12c-0d08-4dc0-9635-9e8c403f0d20",
       "name": "Edit Fields2",
       "onError": "continueErrorOutput"
     },
@@ -1366,16 +1320,16 @@
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
       "position": [
-        384,
-        -272
+        2464,
+        192
       ],
-      "id": "ab4be5a6-a61a-485b-acc0-1d5cae1ccb62",
+      "id": "95816ed8-dadc-43ea-889c-4104111d841e",
       "name": "Send a text message2",
       "webhookId": "03c8bcda-60ce-4b5e-864a-59146a1758c4",
       "executeOnce": true,
       "credentials": {
         "telegramApi": {
-          "id": "XKzBPSNtD9H2y91r",
+          "id": "BZOWXMcdnUjvJ3bQ",
           "name": "Telegram account"
         }
       }
@@ -1387,11 +1341,12 @@
       "type": "n8n-nodes-base.merge",
       "typeVersion": 3.2,
       "position": [
-        -288,
-        672
+        1920,
+        1408
       ],
-      "id": "04a8f8d6-3b2f-4401-868b-f86db01da87f",
-      "name": "Merge2"
+      "id": "2fadd2a7-9db2-4d92-b8f7-6f55da316da8",
+      "name": "Merge2",
+      "executeOnce": true
     },
     {
       "parameters": {
@@ -1410,49 +1365,27 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.5,
       "position": [
-        -64,
-        688
+        2176,
+        1424
       ],
-      "id": "0bd6b6a7-f4ee-4eae-99e0-2b3c5a9e4cd2",
+      "id": "f0c20763-dbf3-4901-909a-fc8caddfea43",
       "name": "Edit Fields6"
     },
     {
       "parameters": {
         "operation": "toBinary",
         "sourceProperty": "=data",
+        "binaryPropertyName": "=data",
         "options": {}
       },
       "type": "n8n-nodes-base.convertToFile",
       "typeVersion": 1.1,
       "position": [
-        160,
-        688
+        2384,
+        1424
       ],
-      "id": "26ea01b8-70fd-420d-b42b-f2938a675398",
+      "id": "d16de347-eb58-44b4-a3b8-32f2630c6c01",
       "name": "Convert to File"
-    },
-    {
-      "parameters": {
-        "chatId": "={{ $('Chat ID').item.json['Chat ID'] }}",
-        "text": "Estoy analizando el archivo que me pasaste... esto puede tardar unos minutos",
-        "additionalFields": {}
-      },
-      "type": "n8n-nodes-base.telegram",
-      "typeVersion": 1.2,
-      "position": [
-        -1856,
-        496
-      ],
-      "id": "619b0959-54f6-40e2-b7b5-7342b17d86ce",
-      "name": "Send a text message3",
-      "webhookId": "03c8bcda-60ce-4b5e-864a-59146a1758c4",
-      "executeOnce": false,
-      "credentials": {
-        "telegramApi": {
-          "id": "XKzBPSNtD9H2y91r",
-          "name": "Telegram account"
-        }
-      }
     },
     {
       "parameters": {
@@ -1463,15 +1396,15 @@
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
       "position": [
-        -16,
-        208
+        2464,
+        608
       ],
-      "id": "0587b049-6659-46d0-a91f-685dcea4f871",
+      "id": "57d49155-137b-449f-b267-2db5b1006b83",
       "name": "Send a text message4",
       "webhookId": "ff703af8-302e-4aaf-8280-024c0c28bba9",
       "credentials": {
         "telegramApi": {
-          "id": "XKzBPSNtD9H2y91r",
+          "id": "BZOWXMcdnUjvJ3bQ",
           "name": "Telegram account"
         }
       }
@@ -1485,15 +1418,15 @@
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
       "position": [
-        3232,
-        16
+        5840,
+        656
       ],
-      "id": "19077615-c190-4338-bd7b-6dfaf0274696",
+      "id": "676e66bf-6c8b-49b3-be3e-f028f92989d2",
       "name": "Send a text message5",
       "webhookId": "5353fff6-1e9a-4882-9f6d-20368f4aab37",
       "credentials": {
         "telegramApi": {
-          "id": "XKzBPSNtD9H2y91r",
+          "id": "BZOWXMcdnUjvJ3bQ",
           "name": "Telegram account"
         }
       }
@@ -1507,15 +1440,15 @@
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
       "position": [
-        624,
-        16
+        2672,
+        656
       ],
-      "id": "1adfb0d8-7c83-4acc-aa37-470b7aa9e8e4",
+      "id": "4b0ac614-976e-4268-83d0-e64e731e1d4e",
       "name": "Send a text message6",
       "webhookId": "ff703af8-302e-4aaf-8280-024c0c28bba9",
       "credentials": {
         "telegramApi": {
-          "id": "XKzBPSNtD9H2y91r",
+          "id": "BZOWXMcdnUjvJ3bQ",
           "name": "Telegram account"
         }
       }
@@ -1529,15 +1462,303 @@
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
       "position": [
-        -736,
-        256
+        1568,
+        1040
       ],
-      "id": "08e46505-1311-4a9d-b800-a5992c02a372",
+      "id": "d5b9de80-772b-4426-b192-38cdd4f692db",
       "name": "Send a text message7",
       "webhookId": "9b2eea8a-da58-44a1-ac7c-24da729ce1c4",
       "credentials": {
         "telegramApi": {
-          "id": "XKzBPSNtD9H2y91r",
+          "id": "BZOWXMcdnUjvJ3bQ",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Chat ID').item.json['Chat ID'] }}",
+        "text": "Estoy analizando el archivo que me pasaste... esto puede tardar unos minutos",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1120,
+        1008
+      ],
+      "id": "cb405c9d-dd4a-4045-bd4f-63d9ef280279",
+      "name": "Send a text message3",
+      "webhookId": "03c8bcda-60ce-4b5e-864a-59146a1758c4",
+      "executeOnce": false,
+      "credentials": {
+        "telegramApi": {
+          "id": "BZOWXMcdnUjvJ3bQ",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "sendDocument",
+        "chatId": "={{ $('Chat ID').item.json['Chat ID'] }}",
+        "binaryData": true,
+        "binaryPropertyName": "={{ $('Convert a file').item.binary.data }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        3584,
+        96
+      ],
+      "id": "99ede29c-009e-42ab-99ec-4aaa43eda774",
+      "name": "Send a document2",
+      "webhookId": "e1f04c39-bef9-4678-b435-25e1dba01b45",
+      "credentials": {
+        "telegramApi": {
+          "id": "BZOWXMcdnUjvJ3bQ",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT * from legalizaciones\nwhere plantilla = 'Viaticos'",
+        "options": {
+          "detailedOutput": true
+        }
+      },
+      "type": "n8n-nodes-base.mySql",
+      "typeVersion": 2.5,
+      "position": [
+        1568,
+        1616
+      ],
+      "id": "eccb18ce-c0b3-4b60-9911-2d1f7c921dc2",
+      "name": "Execute a SQL query8",
+      "credentials": {
+        "mySql": {
+          "id": "xpnvVdniJpX5WQRt",
+          "name": "MySQL account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "\nconst items = $input.all();\n\n// Extraer los registros de la propiedad data\nconst registros = items.flatMap(item => {\n    return Array.isArray(item.json.data)\n        ? item.json.data\n        : [item.json];\n});\n\nconst resultados = [];\n\nfor (const registro of registros) {\n\n    const contenido = registro.contenido;\n    const soporteId = registro.soporte_id;\n    const legalizacionId = registro.legalizacion_id;\n\n    if (!contenido || contenido.type !== \"Buffer\" || !Array.isArray(contenido.data)) {\n        throw new Error(\n            `El soporte ${soporteId ?? \"sin ID\"} no contiene un Buffer válido`\n        );\n    }\n\n    const buffer = Buffer.from(contenido.data);\n\n    let mimeType;\n    let extension;\n\n    // PDF\n    if (buffer.subarray(0, 4).toString() === \"%PDF\") {\n        mimeType = \"application/pdf\";\n        extension = \"pdf\";\n    }\n\n    // JPEG\n    else if (\n        buffer[0] === 0xFF &&\n        buffer[1] === 0xD8 &&\n        buffer[2] === 0xFF\n    ) {\n        mimeType = \"image/jpeg\";\n        extension = \"jpg\";\n    }\n\n    // PNG\n    else if (\n        buffer.subarray(0, 8).toString(\"hex\") === \"89504e470d0a1a0a\"\n    ) {\n        mimeType = \"image/png\";\n        extension = \"png\";\n    }\n\n    else {\n        throw new Error(\n            `Formato no reconocido en soporte ${soporteId}`\n        );\n    }\n\n    const nombre = `soporte_${soporteId}.${extension}`;\n\n    const archivo = await this.helpers.prepareBinaryData(\n        buffer,\n        nombre,\n        mimeType\n    );\n\n    resultados.push({\n        json: {\n            soporte_id: soporteId,\n            legalizacion_id: legalizacionId\n        },\n        binary: {\n            data: archivo\n        }\n    });\n}\n\nreturn resultados;\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3424,
+        1312
+      ],
+      "id": "6f7c7e0e-ec86-446f-aab2-4e1fb8b98521",
+      "name": "Code in JavaScript6"
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT\n    s.id AS soporte_id,\n    s.legalizacion_id,\n    s.contenido\nFROM soportes s\nINNER JOIN legalizaciones l\n    ON l.id = s.legalizacion_id\nWHERE l.plantilla = 'Viaticos'\nORDER BY l.fecha, l.id, s.id;",
+        "options": {
+          "detailedOutput": true
+        }
+      },
+      "type": "n8n-nodes-base.mySql",
+      "typeVersion": 2.5,
+      "position": [
+        3248,
+        1312
+      ],
+      "id": "bc31ab9e-62ba-4349-a21a-1313a23126ba",
+      "name": "Execute a SQL query7",
+      "credentials": {
+        "mySql": {
+          "id": "xpnvVdniJpX5WQRt",
+          "name": "MySQL account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "\nconst items = $input.all();\n\nconst archivos = [];\n\nfor (let i = 0; i < items.length; i++) {\n    const item = items[i];\n\n    if (!item.binary?.data) {\n        throw new Error(`El elemento ${i} no tiene archivo binario`);\n    }\n\n    const buffer = await this.helpers.getBinaryDataBuffer(i, \"data\");\n\n    archivos.push({\n        nombre: item.binary.data.fileName || `soporte_${i + 1}`,\n        mimeType: item.binary.data.mimeType || \"application/octet-stream\",\n        contenido: buffer.toString(\"base64\"),\n        soporte_id: item.json.soporte_id,\n        legalizacion_id: item.json.legalizacion_id\n    });\n}\n\nreturn [{\n    json: {\n        archivos\n    }\n}];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3632,
+        1312
+      ],
+      "id": "3e77d9eb-12d1-4cfe-a958-7ce8f6f9db05",
+      "name": "Code in JavaScript7"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://generador-excel:8000/unir-soportes",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ $json }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        3824,
+        1312
+      ],
+      "id": "2571a300-2ccc-4b13-8ffa-f02ed515ef30",
+      "name": "HTTP Request1"
+    },
+    {
+      "parameters": {
+        "operation": "sendDocument",
+        "chatId": "={{ $('Chat ID').item.json['Chat ID'] }}",
+        "binaryData": true,
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        3056,
+        1312
+      ],
+      "id": "04c2e13f-14b5-4180-9ea4-8d05e840cbf8",
+      "name": "Send a document1",
+      "webhookId": "bee4851c-e4b3-43a2-b083-dbb267f8b39c",
+      "credentials": {
+        "telegramApi": {
+          "id": "BZOWXMcdnUjvJ3bQ",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "sendDocument",
+        "chatId": "={{ $('Chat ID').item.json['Chat ID'] }}",
+        "binaryData": true,
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        4032,
+        1312
+      ],
+      "id": "ccfbd7ea-ad35-4a36-9a3b-9a5f026c80ab",
+      "name": "Send a document3",
+      "webhookId": "bee4851c-e4b3-43a2-b083-dbb267f8b39c",
+      "credentials": {
+        "telegramApi": {
+          "id": "BZOWXMcdnUjvJ3bQ",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT\n    l.id,\n    l.fecha,\n    l.nit,\n    l.provider,\n    l.numero,\n    l.concepto,\n    l.total_valor,\n    l.moneda,\n    l.numero_cuenta\nFROM legalizaciones l\nWHERE plantilla = '{{ $('Switch1').item.json.data['Que documento necesitas'].trim() }}'\n  AND TRIM(COALESCE(nit, '')) = '-'\nORDER BY fecha, id;",
+        "options": {
+          "detailedOutput": true
+        }
+      },
+      "type": "n8n-nodes-base.mySql",
+      "typeVersion": 2.5,
+      "position": [
+        4256,
+        1312
+      ],
+      "id": "dff3eeec-4b46-4af0-8362-44b304400acf",
+      "name": "Execute a SQL query9",
+      "credentials": {
+        "mySql": {
+          "id": "xpnvVdniJpX5WQRt",
+          "name": "MySQL account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "9b1154e3-ffdc-481e-ae38-0131d6749f6f",
+              "leftValue": "={{ $json.data }}",
+              "rightValue": "",
+              "operator": {
+                "type": "array",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        4480,
+        1312
+      ],
+      "id": "79fe8a1d-0d86-41f6-b787-6e49c74d04e0",
+      "name": "If4"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://generador-excel:8000/generar-cuenta-cobro",
+        "sendBody": true,
+        "contentType": "multipart-form-data",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "gastos",
+              "value": "={{ JSON.stringify($json.data) }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        4784,
+        1232
+      ],
+      "id": "bb4b1755-ce27-4ecf-b6b7-8823e87939c3",
+      "name": "HTTP Request3"
+    },
+    {
+      "parameters": {
+        "operation": "sendDocument",
+        "chatId": "={{ $('Chat ID').item.json['Chat ID'] }}",
+        "binaryData": true,
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        5024,
+        1232
+      ],
+      "id": "e27a10b5-30fc-45b4-ad5a-389ed0eaedf2",
+      "name": "Send a document4",
+      "webhookId": "bee4851c-e4b3-43a2-b083-dbb267f8b39c",
+      "credentials": {
+        "telegramApi": {
+          "id": "BZOWXMcdnUjvJ3bQ",
           "name": "Telegram account"
         }
       }
@@ -1547,9 +1768,9 @@
     "Recibir mensaje": [
       {
         "json": {
-          "update_id": 482738222,
+          "update_id": 482738246,
           "message": {
-            "message_id": 342,
+            "message_id": 451,
             "from": {
               "id": 8725657773,
               "is_bot": false,
@@ -1565,14 +1786,8 @@
               "username": "SantiagoRuedaGarcia",
               "type": "private"
             },
-            "date": 1795182045,
-            "document": {
-              "file_name": "CamScanner 28-10-26 07.17.pdf",
-              "mime_type": "application/pdf",
-              "file_id": "BQACAgEAAxkBAAIBVmsAAU3dRWWKdHvuF9ZO3fJbgHo2hgACAQoAAo02AAFEuur93F-AWeI9BA",
-              "file_unique_id": "AgADAQoAAo02AAFE",
-              "file_size": 2738035
-            }
+            "date": 1796145800,
+            "text": "."
           }
         },
         "pairedItem": {
@@ -1586,7 +1801,7 @@
       "main": [
         [
           {
-            "node": "Send a text message3",
+            "node": "Switch",
             "type": "main",
             "index": 0
           }
@@ -1655,7 +1870,7 @@
       "main": [
         [
           {
-            "node": "Get a file",
+            "node": "Send a text message3",
             "type": "main",
             "index": 0
           }
@@ -1684,7 +1899,7 @@
       "main": [
         [
           {
-            "node": "Loop Over Items",
+            "node": "Edit Fields2",
             "type": "main",
             "index": 0
           }
@@ -1702,7 +1917,7 @@
       "main": [
         [
           {
-            "node": "HTTP Request",
+            "node": "Loop Over Items",
             "type": "main",
             "index": 0
           }
@@ -1764,7 +1979,7 @@
       "main": [
         [
           {
-            "node": "Send message and wait for response",
+            "node": "Send a document2",
             "type": "main",
             "index": 0
           }
@@ -2012,20 +2227,9 @@
       "main": [
         [
           {
-            "node": "Execute a SQL query7",
+            "node": "Execute a SQL query8",
             "type": "main",
             "index": 0
-          }
-        ]
-      ]
-    },
-    "Execute a SQL query7": {
-      "main": [
-        [
-          {
-            "node": "Merge2",
-            "type": "main",
-            "index": 2
           }
         ]
       ]
@@ -2110,7 +2314,7 @@
         ],
         [
           {
-            "node": "Edit Fields2",
+            "node": "HTTP Request",
             "type": "main",
             "index": 0
           }
@@ -2168,17 +2372,6 @@
         ]
       ]
     },
-    "Send a text message3": {
-      "main": [
-        [
-          {
-            "node": "Switch",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
     "Send a text message5": {
       "main": [
         [
@@ -2200,6 +2393,138 @@
           }
         ]
       ]
+    },
+    "Send a text message3": {
+      "main": [
+        [
+          {
+            "node": "Get a file",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a document2": {
+      "main": [
+        [
+          {
+            "node": "Send message and wait for response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Execute a SQL query8": {
+      "main": [
+        [
+          {
+            "node": "Merge2",
+            "type": "main",
+            "index": 2
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript6": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript7",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Execute a SQL query7": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript6",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript7": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request1": {
+      "main": [
+        [
+          {
+            "node": "Send a document3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a document1": {
+      "main": [
+        [
+          {
+            "node": "Execute a SQL query7",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a document3": {
+      "main": [
+        [
+          {
+            "node": "Execute a SQL query9",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Execute a SQL query9": {
+      "main": [
+        [
+          {
+            "node": "If4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If4": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request3": {
+      "main": [
+        [
+          {
+            "node": "Send a document4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
     }
   },
   "active": true,
@@ -2207,12 +2532,12 @@
     "executionOrder": "v1",
     "binaryMode": "separate"
   },
-  "versionId": "edbc128b-3921-4624-b0a4-bf735d77013a",
+  "versionId": "8eeee5f3-8145-45b1-939d-67e92468aed8",
   "meta": {
     "templateCredsSetupCompleted": true,
-    "instanceId": "738a77feceb8db5a1e3067205bbfe710d79ee636b8e49a14f5c781fc99d42e24"
+    "instanceId": "0ad2689811ce558f1fdf221d70ab7e883f780922c0869a2b4b6f093ed004c9a1"
   },
   "nodeGroups": [],
-  "id": "uAwiQh9YUcxkp5fA",
+  "id": "TUXEySGvnbievI6Z",
   "tags": []
 }
