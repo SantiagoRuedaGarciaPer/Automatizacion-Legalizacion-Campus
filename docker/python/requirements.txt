@@ -2,3 +2,8 @@ openpyxl
 fastapi
 uvicorn
 python-multipart
+pypdf
+Pillow
+reportlab
+num2words
+mysql-connector-python
