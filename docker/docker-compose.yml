@@ -5,15 +5,14 @@ services:
     ports:
       - "5678:5678"
     environment:
-      - N8N_HOST=disorder-swoop-greedless.ngrok-free.dev
+      - N8N_HOST=YOUR_NGROK_LINK
       - N8N_PORT=5678
       - N8N_PROTOCOL=https
-      - WEBHOOK_URL=https://disorder-swoop-greedless.ngrok-free.dev/
+      - WEBHOOK_URL=YOUR_URL
       - NODE_ENV=production
       - N8N_RESTRICT_FILE_ACCESS_TO=/files
     volumes:
       - n8n_data:/home/node/.n8n
-      - "C:/Users/ia academy/Desktop/Automatizacion Legalizacion:/files"
     depends_on:
       - mysql
 
@@ -37,11 +36,11 @@ services:
     image: ngrok/ngrok:latest
     restart: always
     environment:
-      - NGROK_AUTHTOKEN=3Kxti4toXa9B8QUblsoSW0MTWUP_7sVCwcHy77v8Ezx3bNduF
+      - NGROK_AUTHTOKEN=YOUR_TOKEN
     command:
       - http
       - n8n:5678
-      - --url=https://disorder-swoop-greedless.ngrok-free.dev
+      - --url=YOUR_NGROK_LINK
     depends_on:
       - n8n
 
