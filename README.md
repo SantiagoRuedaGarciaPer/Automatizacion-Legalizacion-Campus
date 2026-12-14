@@ -1,79 +1,144 @@
-# Automatización de legalizaciones internas
+# Automatización de legalizaciones
 
-**Requerimientos para desarrollo | 21 de octubre de 2026**
+Bot de Telegram que registra gastos a partir de fotos o documentos de facturas y genera los archivos de legalización: la plantilla Excel diligenciada, el PDF de soportes y la cuenta de cobro cuando aplica.
 
-## 1. Objetivo
+Se compone de un flujo de **n8n**, un servicio en **Python (FastAPI)** que genera los archivos y una base de datos **MySQL**.
 
-Automatizar el diligenciamiento de cuatro plantillas Excel a partir de soportes documentales (principalmente PDF y JPEG), conservando su estructura y fórmulas. El proceso debe identificar, clasificar y registrar cada gasto, validar sus soportes y generar los archivos finales de legalización.
+## Funcionalidades
 
-## 2. Plantillas y clasificación
+- Recibe facturas por Telegram como foto o documento.
+- Extrae los datos con un modelo de IA (OpenRouter) y asigna cuenta contable y plantilla.
+- Pide por Telegram los datos que no pudo identificar.
+- Guarda cada gasto y su soporte en MySQL, y rechaza duplicados (mismo proveedor, número y fecha).
+- Diligencia las plantillas **Gestión Comercial**, **Relaciones Públicas** y **Viáticos** (hasta 27 gastos por archivo).
+- Genera una cuenta de cobro, con los soportes anexos, para los gastos sin NIT (registrados como `-`).
 
-| **Plantilla** | **Gastos que comprende** |
-|---|---|
-| Gestión comercial | Gastos internos del equipo, como transportes y alimentación durante actividades comerciales. |
-| Relaciones públicas | Gastos destinados a clientes: invitaciones a desayunos, almuerzos o cenas, souvenirs y obsequios. |
-| Viáticos | Gastos de desplazamiento o viaje que correspondan a la legalización de viáticos, de acuerdo con la plantilla base. |
-| Herramientas | Facturas de herramientas o servicios pagados durante el mes; algunas requieren conversión de USD a COP. |
+## Arquitectura
 
-## 3. Flujo general de procesamiento
+```mermaid
+flowchart LR
+    U[Usuario] <--> T[Telegram]
+    T <--> N[n8n]
+    N --> C[CloudConvert]
+    N --> O[OpenRouter]
+    N <--> M[(MySQL)]
+    N <--> G[generador-excel<br/>FastAPI]
+    G --> M
+```
 
-1. Recibir la plantilla Excel correspondiente y los soportes del periodo (PDF, JPEG u otros formatos que se definan).
-2. Leer cada soporte, extraer sus datos y determinar a qué plantilla o categoría corresponde.
-3. Validar la información contra el soporte y registrar los datos en las celdas previstas, sin alterar el diseño ni las fórmulas.
-4. Vincular cada gasto con su comprobante, aplicar las reglas especiales para cuentas de cobro y moneda extranjera, cuando correspondan.
-5. Ordenar y consolidar los registros según el criterio definido para cada plantilla; generar el Excel diligenciado y el PDF de soportes.
-6. Identificar datos ausentes, soportes ilegibles o inconsistencias para revisión humana, sin inventar información.
+| Servicio | Función | Puerto local |
+|---|---|---|
+| `n8n` | Orquesta el flujo | 5678 |
+| `generador-excel` | Genera Excel y PDF | 8000 |
+| `mysql` | Gastos, soportes y plantillas | 3307 |
+| `ngrok` | URL pública para el webhook de Telegram | — |
 
-## 4. Campos obligatorios en Excel
+## Estructura del repositorio
 
-Completar todos los campos que exija cada plantilla, incluyendo, cuando existan: fecha de factura, nombre del emisor, concepto o descripción, número de factura, observaciones y valor del gasto.
+```
+.
+├── Excel/                        # Plantillas FOFC-01
+├── Legalizaciones Telegram.json  # Flujo de n8n
+├── SCHEMA.sql                    # Tablas, evento de limpieza y carga de plantillas
+└── docker/
+    ├── docker-compose.yml
+    ├── .env                      # Variables de la base de datos
+    └── python/                   # Servicio FastAPI
+```
 
-Las observaciones deben relacionar la actividad con la cuenta contable que le corresponda. Deben respetarse los formatos, validaciones y cálculos propios de cada archivo.
+## Requisitos
 
-## 5. Reglas de negocio especiales
+- Docker y Docker Compose
+- Un bot de Telegram (creado con [@BotFather](https://t.me/BotFather))
+- Cuenta de [ngrok](https://ngrok.com/) con un dominio
+- API key de [OpenRouter](https://openrouter.ai/)
+- API key de [CloudConvert](https://cloudconvert.com/)
 
-### 5.1 Transportes (taxi, DiDi y similares)
+## Instalación
 
-Los gastos de transporte que requieran cuenta de cobro deben estar respaldados por ese documento. En el Excel se debe referenciar la cuenta de cobro, no únicamente el recibo del viaje.
+### 1. Clonar
 
-Para el caso indicado, se utilizará la cuenta de cobro de Alexandra Villamizar, según el formato que se proporcione.
+```bash
+git clone https://github.com/SantiagoRuedaGarciaPer/Automatizacion-Legalizacion-Campus.git
+cd Automatizacion-Legalizacion-Campus
+```
 
-### 5.2 Servicios contratados a terceros
+### 2. Configurar
 
-Cuando el servicio lo preste una persona externa diferente, debe adjuntarse la cuenta de cobro de dicha persona y su RUT.
+Crea o edita `docker/.env`:
 
-El sistema debe advertir cuando falte cualquiera de estos soportes y evitar asignar automáticamente los datos de Alexandra a terceros.
+```env
+DB_HOST=mysql
+DB_PORT=3306
+DB_USER=root
+DB_PASSWORD=<tu_contraseña>
+NGROK_AUTHTOKEN=<tu_token>
+```
 
-### 5.3 Herramientas y facturas en USD
+En `docker/docker-compose.yml` ajusta:
 
-Consolidar las facturas pagadas durante el mes.
+- `NGROK_AUTHTOKEN`: usa `${NGROK_AUTHTOKEN}`.
+- `N8N_HOST`, `WEBHOOK_URL` y `--url`: tu dominio de ngrok.
+- El volumen que termina en `:/files`: una carpeta de tu equipo.
+- La contraseña del `healthcheck` de MySQL: debe coincidir con `DB_PASSWORD`.
 
-Si una factura está expresada en USD, calcular su equivalente en COP usando la TRM correspondiente a la fecha de generación/emisión de la factura, con base en una fuente verificable.
+### 3. Levantar los servicios
 
-Registrar, según permita la plantilla:
+```bash
+cd docker
+docker compose up -d --build
+```
 
-- El valor original en USD.
-- La TRM utilizada.
-- El valor convertido a COP.
+### 4. Cargar la base de datos
 
-Documentar la fecha y fuente de la tasa para trazabilidad.
+Cuando MySQL haya iniciado, desde la carpeta `docker`:
 
-## 6. Restricciones y validaciones
+```bash
+docker cp ../SCHEMA.sql mysql:/tmp/SCHEMA.sql
+docker exec mysql sh -c 'mysql -uroot -p$MYSQL_ROOT_PASSWORD --force < /tmp/SCHEMA.sql'
+```
 
-- No modificar, eliminar, sobrescribir ni reemplazar fórmulas existentes en las plantillas Excel.
-- No cambiar nombres de hojas, encabezados, columnas, estilos o estructura del archivo base, salvo autorización expresa.
-- No duplicar facturas o comprobantes ya registrados; identificar posibles duplicados.
-- No completar con suposiciones campos que estén vacíos, ilegibles o ambiguos; marcarlos para validación.
-- Verificar que el valor registrado y el comprobante asociado coincidan, y que cada gasto tenga su clasificación y cuenta contable definidas.
-- Mantener trazabilidad entre cada fila del Excel y su soporte dentro del PDF consolidado.
+`--force` permite continuar aunque la base `legalizaciones` ya exista.
 
-## 7. Entregables por procesamiento
+> **Precaución:** ejecútalo solo en la instalación inicial. El script contiene sentencias `DELETE` que borran los gastos y las plantillas guardadas.
 
-- Archivo Excel diligenciado, conservando la plantilla original y todas sus fórmulas.
-- Archivo PDF que agrupe los soportes correspondientes a los registros procesados.
-- Cuenta(s) de cobro cuando aplique; para prestadores externos, anexar también el RUT requerido.
-- Relación de novedades o errores por revisar (por ejemplo, soporte faltante, fecha ilegible o TRM no verificable), si se presentan.
+### 5. Importar el flujo en n8n
 
-## 8. Criterios de aceptación
+1. Abre `http://localhost:5678` (o tu dominio de ngrok).
+2. Instala el nodo comunitario `@cloudconvert/n8n-nodes-cloudconvert`.
+3. Importa `Legalizaciones Telegram.json`.
+4. Configura las credenciales de Telegram, CloudConvert y MySQL (host `mysql`, puerto `3306`, base `legalizaciones`).
+5. En el nodo **HTTP Request** que llama a OpenRouter, pon tu API key.
+6. Activa el flujo.
 
-La solución se considerará funcional cuando pueda procesar ejemplos reales de las cuatro plantillas, registrar correctamente la información verificable, mantener intactas las fórmulas, aplicar las reglas de cuentas de cobro y conversión monetaria, y entregar el Excel más su PDF de soportes correspondiente.
+## Uso
+
+**Registrar un gasto:** envía al bot la foto o el archivo de la factura. Si faltan datos, responde el formulario que te envía.
+
+**Generar una legalización:** envía cualquier mensaje de texto y elige la plantilla. El bot devuelve el Excel, el PDF de soportes y, si hay gastos sin NIT, la cuenta de cobro.
+
+## API del generador
+
+| Método y ruta | Entrada | Salida |
+|---|---|---|
+| `POST /generar` | `multipart`: `archivo`, `plantilla`, `gastos` (JSON), `encabezado` (JSON, opcional) | Excel |
+| `POST /unir-soportes` | JSON: `{"archivos": [{"nombre", "mimeType", "contenido"}]}` (base64) | PDF |
+| `POST /generar-cuenta-cobro` | `multipart`: `gastos` (JSON) | PDF |
+
+`plantilla` admite `Gestion Comercial`, `Relaciones Publicas` o `Viaticos`. La documentación interactiva está en `http://localhost:8000/docs`.
+
+## Retención de datos
+
+Un evento mensual de MySQL elimina los gastos con más de 40 días de registrados, junto con sus soportes. Descarga las legalizaciones antes de ese plazo.
+
+## Limitaciones conocidas
+
+- El PDF de soportes consulta siempre los de **Viáticos**, sin importar la plantilla elegida.
+- El control de "factura del mes pasado" no rechaza facturas antiguas: solo las fechadas después del día 5 del mes siguiente.
+- El encabezado del Excel no se diligencia desde el flujo, aunque la API lo admite.
+- La plantilla **Herramientas** y la conversión de USD a COP aún no están implementadas.
+- El beneficiario de la cuenta de cobro está fijo en el código.
+
+## Requerimientos
+
+El alcance funcional esperado está en [docs/REQUERIMIENTOS.md](docs/REQUERIMIENTOS.md).
