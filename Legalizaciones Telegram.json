@@ -206,7 +206,7 @@
           "parameters": [
             {
               "name": "Authorization",
-              "value": "Bearer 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"
+              "value": "Bearer YOUR_OPEN_ROUTER_BEARER"
             },
             {
               "name": "Content-Type",
